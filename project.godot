@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="tp-projet-3d"
+run/main_scene="uid://bho8wqcl55b0w"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
