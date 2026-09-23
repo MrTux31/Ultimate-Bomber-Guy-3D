@@ -4,6 +4,8 @@ extends CharacterBody3D
 signal dead
 #Signal emitted when the player loses a health point
 signal lost_hp
+#Signal emitted when the player wants to put a bomb
+signal bomb_requested
 
 const DEFAULT_HEALTH_POINTS = 3
 const SPEED = 10
@@ -40,12 +42,15 @@ func kill() -> void:
 func is_alive() -> bool : 
 	return health_points > 0
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("request_bomb"):
+		emit_signal("bomb_requested")
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
-
 	var input_dir : Vector2
 	if(Input.is_action_pressed("move_left")):
 		input_dir = Vector2.LEFT
@@ -72,6 +77,8 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	
+
 	
 
 	
