@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody3D
 
 #Signal emitted upon the player's death
@@ -5,7 +6,7 @@ signal dead
 #Signal emitted when the player loses a health point
 signal lost_hp
 #Signal emitted when the player wants to put a bomb
-signal bomb_requested
+signal bomb_requested(player : Player)
 
 const DEFAULT_HEALTH_POINTS = 3
 const SPEED = 10
@@ -41,10 +42,12 @@ func kill() -> void:
 ## Returns true if the player's health is greater than zero.	
 func is_alive() -> bool : 
 	return health_points > 0
-
+	
+## Wait for input events
 func _input(event: InputEvent) -> void:
+	#Requesting a bomb
 	if event.is_action_pressed("request_bomb"):
-		emit_signal("bomb_requested")
+		emit_signal("bomb_requested", self)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
