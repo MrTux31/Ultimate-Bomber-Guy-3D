@@ -1,13 +1,44 @@
 [gd_scene format=3 uid="uid://bho8wqcl55b0w"]
 
 [ext_resource type="PackedScene" uid="uid://nfe6n3s1glnp" path="res://src/entities/player/player.tscn" id="1_avv2o"]
+[ext_resource type="Script" uid="uid://5e73x6uiewgj" path="res://src/core/camera_follow.gd" id="2_ukt3u"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_avv2o"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ukt3u"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ivtyw"]
+albedo_color = Color(0.30214053, 0.3057624, 0.5622567, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x62ka"]
+material = SubResource("StandardMaterial3D_ivtyw")
+size = Vector3(60, 2, 60)
 
 [node name="Node3D" type="Node3D" unique_id=403757761]
 
 [node name="Player" parent="." unique_id=1529725240 instance=ExtResource("1_avv2o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9815865, 0)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=532274774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.3959155)
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1260936789]
+physics_material_override = SubResource("PhysicsMaterial_avv2o")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=701115170]
-transform = Transform3D(1, 0, 0, 0, 0.88952804, 0.4568806, 0, -0.4568806, 0.88952804, 2.7209182, 2.061687, 4.149418)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=943079826]
+shape = SubResource("BoxShape3D_ukt3u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=48626293]
+mesh = SubResource("BoxMesh_x62ka")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2033095302]
+transform = Transform3D(1, 0, 0, 0, -0.041806005, 0.9991258, 0, -0.9991258, -0.041806005, 0, 35.931965, -4.664136)
+light_energy = 1.992
+light_size = 0.07
+spot_range = 163.003
+spot_attenuation = 0.0
+spot_angle = 61.74
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2140057085 node_paths=PackedStringArray("node_to_follow")]
+transform = Transform3D(1, 0, 0, 0, 0.7707135, 0.6371818, 0, -0.6371818, 0.7707135, 0, 10.045415, 12.002999)
+rotation_edit_mode = 2
+script = ExtResource("2_ukt3u")
+node_to_follow = NodePath("../Player")

@@ -1,21 +1,28 @@
 extends CharacterBody3D
 
+#Signal émis à la mort du joueur
+signal dead
 
-const SPEED = 2.0
-const JUMP_VELOCITY = 4.5
+const SPEED = 10
+var health_points : int = 3
 
-#Position sur la grille
-var x_position : int
-var y_position : int
-
-
+func take_damage(amount : int) -> void:
+	if !_is_alive():
+		return
+	health_points -= amount
+	if health_points <= 0:
+		emit_signal("dead")
+		queue_free()
+		
+func _is_alive() -> bool : 
+	return health_points > 0
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
-		#velocity += get_gravity() * delta
-		pass
-	
+		velocity += get_gravity() * delta
+		
+
 	var input_dir : Vector2
 	if(Input.is_action_pressed("move_left")):
 		input_dir = Vector2.LEFT
@@ -42,3 +49,6 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	
+
+	
