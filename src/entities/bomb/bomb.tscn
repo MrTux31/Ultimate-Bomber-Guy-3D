@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cct2u4ta60y5p"]
+
+[ext_resource type="Script" uid="uid://dx0rag4yox10r" path="res://src/entities/bomb/bomb.gd" id="1_vdnye"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptvng"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_qgikj"]
+material = SubResource("StandardMaterial3D_ptvng")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lqre3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vdnye"]
+size = Vector3(3, 1, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdnye"]
+albedo_color = Color(1, 0.24313726, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ptvng"]
+material = SubResource("StandardMaterial3D_vdnye")
+
+[node name="Bomb" type="Node3D" unique_id=1387062506]
+script = ExtResource("1_vdnye")
+
+[node name="BombMesh" type="MeshInstance3D" parent="." unique_id=724130274]
+mesh = SubResource("SphereMesh_qgikj")
+
+[node name="BombBody" type="CharacterBody3D" parent="." unique_id=1756282505]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BombBody" unique_id=1243451974]
+shape = SubResource("SphereShape3D_lqre3")
+
+[node name="Projections" type="Node3D" parent="." unique_id=540563676]
+visible = false
+
+[node name="ProjectionsArea" type="Area3D" parent="Projections" unique_id=1121843192]
+collision_mask = 14
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Projections/ProjectionsArea" unique_id=1297701456]
+shape = SubResource("BoxShape3D_vdnye")
+
+[node name="ProjectionsMesh" type="MeshInstance3D" parent="Projections" unique_id=1621216329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+mesh = SubResource("BoxMesh_ptvng")
+
+[node name="ProjectionsMesh2" type="MeshInstance3D" parent="Projections" unique_id=2022877630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+mesh = SubResource("BoxMesh_ptvng")
+
+[node name="ProjectionsMesh3" type="MeshInstance3D" parent="Projections" unique_id=2013090631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+mesh = SubResource("BoxMesh_ptvng")
+
+[node name="ProjectionsMesh4" type="MeshInstance3D" parent="Projections" unique_id=1090867822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+mesh = SubResource("BoxMesh_ptvng")
+
+[connection signal="body_entered" from="Projections/ProjectionsArea" to="." method="_on_projections_body_body_entered"]
