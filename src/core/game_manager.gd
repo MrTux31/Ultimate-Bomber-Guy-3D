@@ -16,7 +16,7 @@ func create_player(spawn : int) -> void:
 	#Getting a spawn marker
 	var spawn_marker : Marker3D = spawns[spawn]
 	#Place the player
-	current_player.spawn(spawn_marker.position)
+	current_player.spawn(spawn_marker.position, Vector2.RIGHT)
 	#Connecting the bomb signal
 	current_player.bomb_requested.connect($BombManager._on_player_bomb_requested)
 	#Setup the camera to follow the player

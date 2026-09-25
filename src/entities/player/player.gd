@@ -12,14 +12,15 @@ const DEFAULT_HEALTH_POINTS = 3
 const SPEED = 10
 
 var health_points : int = DEFAULT_HEALTH_POINTS
-var facing_direction : Vector2
+var facing_direction : Vector2 
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
-func spawn(position : Vector3, rotation_degrees: Vector3 = self.rotation_degrees) -> void: 
+func spawn(position : Vector3, facing_direction : Vector2) -> void: 
 	set_position(position)
-	self.rotation_degrees = rotation_degrees
-
+	set_facing_direction(facing_direction)
+	
+	
 ## Resets the player's health points. Uses the default health value if none is provided.
 func reset_health(new_health : int = DEFAULT_HEALTH_POINTS) -> void:
 	health_points = new_health
@@ -30,7 +31,7 @@ func take_damage(amount : int) -> void:
 		return
 	health_points -= amount
 	emit_signal("lost_hp")
-	
+	print("Touché : ", health_points, "HP")
 	#Player dies
 	if health_points <= 0:
 		emit_signal("dead")
@@ -58,34 +59,33 @@ func _physics_process(delta: float) -> void:
 	var input_dir : Vector2
 	if(Input.is_action_pressed("move_left")):
 		input_dir = Vector2.LEFT
-		rotation_degrees = Vector3(0,180,0)
 
 	elif(Input.is_action_pressed("move_right")):
 		input_dir = Vector2.RIGHT
-		rotation_degrees = Vector3(0,0,0)
 
 	elif(Input.is_action_pressed("move_up")):
 		input_dir = Vector2.UP
-		rotation_degrees = Vector3(0,90,0)
 
 	elif(Input.is_action_pressed("move_down")):
 		input_dir = Vector2.DOWN
-		rotation_degrees = Vector3(0,-90,0)
 	
 	var direction :=  Vector3(input_dir.x, 0, input_dir.y).normalized()
 	if direction:
-		#Saving the direction that the player faces
-		facing_direction = input_dir
+		#Rotate the body thanks to the direction that the player is facing
+		set_facing_direction(input_dir)
+		
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-		
 	
 	move_and_slide()
 	
-
-	
-
-	
+## Calculates the player's rotation angle around the Y-axis based on the direction they are facing.	
+func set_facing_direction(direction: Vector2) -> void:
+	if direction == Vector2.ZERO:
+		return
+	facing_direction = direction
+	var direction_3d := Vector3(direction.x,0,direction.y)
+	look_at(global_position + direction_3d,Vector3.UP)
