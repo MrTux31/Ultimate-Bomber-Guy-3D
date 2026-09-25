@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://xg7lsc3rwcfs"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x6gfa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6gfa"]
+
+[node name="MursIndestructibles" type="StaticBody3D" unique_id=173441108 groups=["indestructible"]]
+collision_layer = 8
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=656544938]
+mesh = SubResource("BoxMesh_x6gfa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1870566084]
+shape = SubResource("BoxShape3D_x6gfa")
