@@ -76,8 +76,3 @@ func enable_collision_explosion(value: bool) -> void:
 # Détecte une collision avec un objet et affiche son nom (pour l'instant)
 func _on_projections_body_body_entered(body: Node3D) -> void:
 	body_touched.emit(body.name, body.get_groups())
-
-# DEBUG
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		place_bomb(Vector3(0, 0, 0), 3)
