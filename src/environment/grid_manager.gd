@@ -4,10 +4,8 @@ extends Node
 @export var grid_width: int = 15
 @export var grid_height: int = 13
 
-const WallScene := preload("res://src/environment/blocks/MursIndestructibles.tscn")
+const WALL_SCENE := preload("res://src/environment/blocks/IndestructibleWall.tscn")
 const WALL_OFFSET: Vector3 = Vector3(0.5, 0.0, 0.5)
-
-@onready var ground: StaticBody3D = $Ground
 
 var grid: Array = []
 
@@ -17,20 +15,11 @@ func _ready() -> void:
 		grid.append(row)
 	for i in range(grid_width):
 		for j in range(grid_height):
-			grid[i].append(true)
-			
+			grid[i].append(true)	
 	
 	generate_border()
 	generate_pillars()
 	
-	 #affiche()
-
-func affiche():
-	for i in range(grid.size()):
-		print("Row ", i)
-		for j in range(grid[i].size()):
-			print("POS: ", i, " - ", j, ": ", grid[i][j])
-
 func generate_border() -> void:
 	for x in range(grid_width):
 		for z in range(grid_height):
@@ -46,7 +35,7 @@ func generate_pillars() -> void:
 				place_wall(x, z)
 
 func place_wall(x: int, z: int) -> void:
-	var wall := WallScene.instantiate()
+	var wall := WALL_SCENE.instantiate()
 	add_child(wall)
 	wall.position = grid_to_world(x, z)
 
