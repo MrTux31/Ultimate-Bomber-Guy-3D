@@ -15,6 +15,12 @@ run/main_scene="uid://bho8wqcl55b0w"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[global_group]
+
+Player=""
+Enemy=""
+Skibidi=""
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

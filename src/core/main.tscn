@@ -21,21 +21,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 2)
 
 [node name="Bomb" parent="." unique_id=1387062506 instance=ExtResource("1_avv2o")]
 
-[node name="Corps_Rayon_1" type="CharacterBody3D" parent="." unique_id=507197150]
+[node name="Corps_Rayon_1" type="CharacterBody3D" parent="." unique_id=507197150 groups=["Enemy"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corps_Rayon_1" unique_id=933489965]
 shape = SubResource("SphereShape3D_avv2o")
 
-[node name="Corps_Rayon_2" type="CharacterBody3D" parent="." unique_id=1122297537]
+[node name="Corps_Rayon_2" type="CharacterBody3D" parent="." unique_id=1122297537 groups=["Player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 collision_layer = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Corps_Rayon_2" unique_id=572343224]
 shape = SubResource("SphereShape3D_ukt3u")
 
-[node name="Corps_Rayon_3" type="CharacterBody3D" parent="." unique_id=322921601]
+[node name="Corps_Rayon_3" type="CharacterBody3D" parent="." unique_id=322921601 groups=["Skibidi"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 collision_layer = 8
 
