@@ -12,6 +12,7 @@ const DEFAULT_HEALTH_POINTS = 3
 const SPEED = 10
 
 var health_points : int = DEFAULT_HEALTH_POINTS
+var facing_direction : Vector2
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
@@ -70,15 +71,18 @@ func _physics_process(delta: float) -> void:
 	elif(Input.is_action_pressed("move_down")):
 		input_dir = Vector2.DOWN
 		rotation_degrees = Vector3(0,-90,0)
-
+	
 	var direction :=  Vector3(input_dir.x, 0, input_dir.y).normalized()
 	if direction:
+		#Saving the direction that the player faces
+		facing_direction = input_dir
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-
+		
+	
 	move_and_slide()
 	
 
