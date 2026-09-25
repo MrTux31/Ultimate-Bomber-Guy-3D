@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://c4vdnrxy3lbhn"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_x6gfa"]
-size = Vector3(2, 2, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x6gfa"]
-size = Vector3(2, 2, 2)
 
 [node name="MursIndestructibles" type="StaticBody3D" unique_id=173441108 groups=["indestructible"]]
+collision_layer = 8
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=656544938]
 mesh = SubResource("BoxMesh_x6gfa")

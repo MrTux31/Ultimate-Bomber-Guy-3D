@@ -1,48 +1,48 @@
 class_name GridManager
 extends Node
 
-@export var grid_width: int = 13
-@export var grid_height: int = 11
-@export var cell_size: float = 2.0
+@export var grid_width: int = 15
+@export var grid_height: int = 13
 
 const WallScene := preload("res://src/environment/blocks/MursIndestructibles.tscn")
+const WALL_OFFSET: Vector3 = Vector3(0.5, 0.0, 0.5)
+
+@onready var ground: StaticBody3D = $Ground
+
+var grid: Array = []
 
 func _ready() -> void:
-	generate_floor()
+	for i in range(grid_width): 
+		var row : Array[bool] = []
+		grid.append(row)
+	for i in range(grid_width):
+		for j in range(grid_height):
+			grid[i].append(true)
+			
+	
 	generate_border()
 	generate_pillars()
+	
+	 #affiche()
 
-func generate_floor() -> void:
-	var floor_body := StaticBody3D.new()
-	add_child(floor_body)
-
-	var collision := CollisionShape3D.new()
-	var boundary_shape := WorldBoundaryShape3D.new()
-	boundary_shape.plane = Plane(Vector3.UP, 0.0)
-	collision.shape = boundary_shape
-	floor_body.add_child(collision)
-
-	var mesh_instance := MeshInstance3D.new()
-	var plane_mesh := PlaneMesh.new()
-	plane_mesh.size = Vector2(grid_width * cell_size, grid_height * cell_size)
-	mesh_instance.mesh = plane_mesh
-	mesh_instance.position = Vector3(
-		(grid_width - 1) * cell_size / 2.0,
-		0.0,
-		(grid_height - 1) * cell_size / 2.0
-	)
-	floor_body.add_child(mesh_instance)
+func affiche():
+	for i in range(grid.size()):
+		print("Row ", i)
+		for j in range(grid[i].size()):
+			print("POS: ", i, " - ", j, ": ", grid[i][j])
 
 func generate_border() -> void:
 	for x in range(grid_width):
 		for z in range(grid_height):
 			if x == 0 or x == grid_width - 1 or z == 0 or z == grid_height - 1:
+				grid[x][z] = false
 				place_wall(x, z)
 
 func generate_pillars() -> void:
 	for x in range(1, grid_width - 1):
 		for z in range(1, grid_height - 1):
 			if x % 2 == 0 and z % 2 == 0:
+				grid[x][z] = false
 				place_wall(x, z)
 
 func place_wall(x: int, z: int) -> void:
@@ -51,4 +51,9 @@ func place_wall(x: int, z: int) -> void:
 	wall.position = grid_to_world(x, z)
 
 func grid_to_world(x: int, z: int) -> Vector3:
-	return Vector3(x * cell_size, 0, z * cell_size)
+	return Vector3(x, 1, z) + WALL_OFFSET
+
+func is_free(x: int, y: int) -> bool :
+	if x < 0 or x >= grid_width or y < 0 or y >= grid_height :
+		return false
+	return grid[x][y]
