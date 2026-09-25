@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dlr46inkii76g"]
+
+[ext_resource type="Script" uid="uid://ktri51ne4nru" path="res://src/entities/enemies/enemy.gd" id="1_x525q"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n2yfl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x525q"]
+albedo_color = Color(0.44323027, 0, 0.017198177, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ktdwp"]
+material = SubResource("StandardMaterial3D_x525q")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bxar5"]
+albedo_color = Color(0.37254903, 0.9019608, 0.8156863, 1)
+metallic = 0.57
+roughness = 0.0
+emission_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_n2yfl"]
+material = SubResource("StandardMaterial3D_bxar5")
+
+[sub_resource type="SphereMesh" id="SphereMesh_n2yfl"]
+material = SubResource("StandardMaterial3D_x525q")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3huuf"]
+albedo_color = Color(0.3530626, 0.35306263, 0.35306257, 1)
+metallic = 1.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_bxar5"]
+material = SubResource("StandardMaterial3D_3huuf")
+size = Vector3(0.2, 0.6, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dmphg"]
+albedo_color = Color(0.3757501, 0.17547938, 0.01110025, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dmphg"]
+material = SubResource("StandardMaterial3D_dmphg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eafsf"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3huuf"]
+material = SubResource("StandardMaterial3D_eafsf")
+size = Vector3(0.1, 0.1, 0.5)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=704802309 groups=["enemy"]]
+script = ExtResource("1_x525q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1747024200]
+shape = SubResource("CapsuleShape3D_n2yfl")
+
+[node name="Corpse" type="MeshInstance3D" parent="." unique_id=1334220425]
+mesh = SubResource("CapsuleMesh_ktdwp")
+
+[node name="Glass" type="MeshInstance3D" parent="Corpse" unique_id=1250749485]
+transform = Transform3D(0.74690896, 0, 0, 0, 0.25981778, 0, 0, 0, 1, 0.25675857, 0.38861322, 9.697676e-05)
+mesh = SubResource("CapsuleMesh_n2yfl")
+
+[node name="Arm1" type="MeshInstance3D" parent="Corpse" unique_id=641460146]
+transform = Transform3D(0.20602347, 0.21800758, -0.0051947297, 0.097625576, -0.085816346, 0.27037895, 0.19499628, -0.18737185, -0.12987769, 0.12873268, 0, -0.54077715)
+mesh = SubResource("CapsuleMesh_ktdwp")
+
+[node name="Arm2" type="MeshInstance3D" parent="Corpse/Arm1" unique_id=640121131]
+transform = Transform3D(0.8190418, 0.57357067, -0.013667159, -0.5735709, 0.8191445, 0.004309456, 0.013667164, 0.0043094587, 0.9998972, 0.32160807, 0.94434786, -0.022502106)
+mesh = SubResource("CapsuleMesh_ktdwp")
+
+[node name="Hand" type="MeshInstance3D" parent="Corpse/Arm1" unique_id=126362701]
+transform = Transform3D(0.9921204, 0, 7.450581e-09, 2.9802322e-08, 1.0022216, -8.381903e-09, 6.519258e-09, 9.313226e-10, 1.1909875, 0.9568411, 1.6553049, -0.03944293)
+mesh = SubResource("SphereMesh_n2yfl")
+
+[node name="Arm2" type="MeshInstance3D" parent="Corpse" unique_id=1408759973]
+transform = Transform3D(0.20602344, 0.21800755, -0.0051947255, 0.10923576, -0.109357536, -0.2571156, -0.18873748, 0.17468134, -0.1544815, 0.12873268, 0, 0.51778823)
+mesh = SubResource("CapsuleMesh_ktdwp")
+
+[node name="Arm2" type="MeshInstance3D" parent="Corpse/Arm2" unique_id=40943301]
+transform = Transform3D(0.8190418, 0.57357067, -0.013667159, -0.5735709, 0.8191445, 0.004309456, 0.013667164, 0.0043094587, 0.9998972, 0.32160807, 0.94434786, -0.022502106)
+mesh = SubResource("CapsuleMesh_ktdwp")
+
+[node name="Hand" type="MeshInstance3D" parent="Corpse/Arm2" unique_id=1903804994]
+transform = Transform3D(0.9921204, 0, 7.450581e-09, 2.9802322e-08, 1.0022216, -8.381903e-09, 6.519258e-09, 9.313226e-10, 1.1909875, 0.9568411, 1.6553049, -0.03944293)
+mesh = SubResource("SphereMesh_n2yfl")
+
+[node name="Knife" type="MeshInstance3D" parent="Corpse" unique_id=600411618]
+transform = Transform3D(0.9218424, 0.12089919, -0.3682255, -0.11227355, 0.9926648, 0.044847127, 0.37094647, 0, 0.92865425, 0.8390908, 0.27399284, -0.63613605)
+mesh = SubResource("PrismMesh_bxar5")
+
+[node name="Handler" type="MeshInstance3D" parent="Corpse/Knife" unique_id=1011213594]
+transform = Transform3D(0.0671269, -4.363635e-09, 1.3038516e-08, 1.4897453e-09, 0.11672153, -6.854646e-10, -1.3038516e-08, -2.9982958e-09, 0.07106734, 0.024511278, -0.37458047, 0.00042200089)
+mesh = SubResource("CylinderMesh_dmphg")
+
+[node name="Sourcil" type="MeshInstance3D" parent="Corpse" unique_id=120216507]
+transform = Transform3D(0.92399305, 0.16945848, -0.34281293, 0, 0.8964555, 0.44313377, 0.3824093, -0.40945253, 0.82831866, 0.57282263, 0.54916424, 0.26674438)
+mesh = SubResource("BoxMesh_3huuf")
+
+[node name="Sourcil2" type="MeshInstance3D" parent="Corpse/Sourcil" unique_id=1312195004]
+transform = Transform3D(0.70576024, 0.297206, 0.6430949, 0.31393844, 0.682554, -0.65997165, -0.6350945, 0.66767395, 0.3884151, -0.23702449, 0.24381858, -0.4932427)
+mesh = SubResource("BoxMesh_3huuf")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1888410431]
+target_position = Vector3(1, 0, 0)
+collision_mask = 9

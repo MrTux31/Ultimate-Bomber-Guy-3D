@@ -1,0 +1,119 @@
+extends CharacterBody3D
+
+const SPEED = 5.0
+const KNOCKBACK_FORCE = 16.0
+const KNOCKBACK_UP = 20.0
+const ROTATION_FORCE = 10.0
+
+var direction := Vector3.ZERO
+var vivant := true
+var temps_avant_changement := 0.0
+var rotation_velocity := Vector3.ZERO
+var rigid_body 
+@onready var raycast := $RayCast3D
+
+
+func _physics_process(delta: float) -> void:
+	# Gravité
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	
+	if vivant:
+		if Input.is_key_pressed(KEY_X):
+			ragdoll()
+			return
+		
+		# Compte à rebours
+		temps_avant_changement -= delta
+
+		# Toutes les secondes, on choisit une nouvelle direction
+		if temps_avant_changement <= 0.0:
+			choisir_direction()
+			temps_avant_changement = 1.0
+			
+		if raycast.is_colliding():
+			direction = -direction
+			mettre_a_jour_rotation()
+			temps_avant_changement = 1.0
+
+		# Déplacement
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+
+	move_and_slide()
+	
+func choisir_direction() -> void:
+	var directions := [
+		Vector3.LEFT,
+		Vector3.RIGHT,
+		Vector3.FORWARD,
+		Vector3.BACK
+	]
+
+	var nouvelle_direction: Vector3 = directions.pick_random()
+
+	direction = nouvelle_direction
+
+	if direction == Vector3.LEFT:
+		rotation_degrees = Vector3(0, 180, 0)
+
+	elif direction == Vector3.RIGHT:
+		rotation_degrees = Vector3(0, 0, 0)
+
+	elif direction == Vector3.FORWARD:
+		rotation_degrees = Vector3(0, 90, 0)
+
+	elif direction == Vector3.BACK:
+		rotation_degrees = Vector3(0, -90, 0)
+		
+func mettre_a_jour_rotation() -> void:
+	if direction == Vector3.LEFT:
+		rotation_degrees.y = 180
+	elif direction == Vector3.RIGHT:
+		rotation_degrees.y = 0
+	elif direction == Vector3.FORWARD:
+		rotation_degrees.y = 90
+	elif direction == Vector3.BACK:
+		rotation_degrees.y = -90
+
+func ragdoll() -> void:
+	vivant = false
+
+	# Créer le corps physique
+	rigid_body = RigidBody3D.new()
+	get_parent().add_child(rigid_body)
+
+	# Le mettre exactement à la place de l'ennemi
+	rigid_body.global_transform = global_transform
+
+	# Transférer les éléments au RigidBody
+	$CollisionShape3D.reparent(rigid_body, true)
+	$Corpse.reparent(rigid_body, true)
+
+	# Direction aléatoire
+	var projection := Vector3(
+		randf_range(-1.0, 1.0),
+		0.0,
+		randf_range(-1.0, 1.0)
+	).normalized()
+
+	# Projection
+	rigid_body.linear_velocity = (
+		projection * KNOCKBACK_FORCE
+		+ Vector3.UP * KNOCKBACK_UP
+	)
+
+	# Pirouette
+	rigid_body.angular_velocity = Vector3(
+		randf_range(-ROTATION_FORCE, ROTATION_FORCE),
+		randf_range(-ROTATION_FORCE, ROTATION_FORCE),
+		randf_range(-ROTATION_FORCE, ROTATION_FORCE)
+	)
+
+	# Supprimer l'ancien CharacterBody
+	queue_free()
+	
+	
+	
+	
+	

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://nshfll7i872u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iw1iw"]
+albedo_color = Color(0.3372549, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iw1iw"]
+material = SubResource("StandardMaterial3D_iw1iw")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s3ppr"]
+
+[node name="MursCassables" type="StaticBody3D" unique_id=1807499272]
+collision_layer = 8
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=441970082]
+mesh = SubResource("BoxMesh_iw1iw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=172624725]
+shape = SubResource("BoxShape3D_s3ppr")

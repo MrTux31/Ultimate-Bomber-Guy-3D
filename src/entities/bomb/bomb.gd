@@ -1,3 +1,4 @@
+class_name Bomb
 extends Node3D
 
 const TIMER_BEFORE_EXPLODE: float = 1.0

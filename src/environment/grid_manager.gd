@@ -6,6 +6,8 @@ extends Node
 
 const WALL_SCENE := preload("res://src/environment/blocks/IndestructibleWall.tscn")
 const OFFSET: Vector3 = Vector3(0.5, 0.0, 0.5)
+const WALL_UNBREAKABLE := preload("res://src/environment/blocks/IndestructibleWall.tscn")
+const WALL_BREAKABLE := preload("res://src/environment/blocks/MursCassables.tscn")
 
 var grid: Array = []
 
@@ -19,6 +21,7 @@ func _ready() -> void:
 	
 	generate_border()
 	generate_pillars()
+	generate_destructible_wall()
 	
 func generate_border() -> void:
 	for x in range(grid_width):
@@ -33,9 +36,22 @@ func generate_pillars() -> void:
 			if x % 2 == 0 and z % 2 == 0:
 				grid[x][z] = false
 				place_wall(x, z)
+				
+func generate_destructible_wall()->void:
+	for x in range(1, grid_width - 1):
+		for z in range(1, grid_height - 1):
+			if is_free(x,z) and randi_range(0,100) > 50 and not ((x == 1 and z == 2) or (x == 2 and z == 1) or (x==1 and z ==1)):
+				place_breakable_wall(x,z)
+
+
+func place_breakable_wall(x: int, z: int) -> void:
+	var wall := WALL_BREAKABLE.instantiate()
+	add_child(wall)
+	wall.position = grid_to_world(x, z)
+
 
 func place_wall(x: int, z: int) -> void:
-	var wall := WALL_SCENE.instantiate()
+	var wall := WALL_UNBREAKABLE.instantiate()
 	add_child(wall)
 	wall.position = grid_to_world(x, z)
 
