@@ -9,7 +9,7 @@ const TIMER_REMAINING_AFTER_EXPLODED: float = 2.0
 @onready var projections: Node3D = $Projections
 @onready var projectionsArea: Area3D = $Projections/ProjectionsArea
 
-signal body_touched(body_name: String, group: Array[StringName])
+signal body_touched(body : Node3D)
 
 func _ready() -> void:
 	enable_collision_explosion(false)
@@ -74,6 +74,6 @@ func enable_collision_explosion(value: bool) -> void:
 	projections.visible = value
 	projectionsArea.monitoring = value
 
-# Détecte une collision avec un objet et affiche son nom (pour l'instant)
+# Détecte une collision avec un objet
 func _on_projections_body_body_entered(body: Node3D) -> void:
-	body_touched.emit(body.name, body.get_groups())
+	body_touched.emit(body)
