@@ -1,5 +1,5 @@
 class_name GridManager
-extends Node3D
+extends Node
 
 @export var grid_width: int = 13
 @export var grid_height: int = 11
