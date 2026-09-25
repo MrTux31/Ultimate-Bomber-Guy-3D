@@ -5,7 +5,7 @@ extends Node
 @export var grid_height: int = 13
 
 const WALL_SCENE := preload("res://src/environment/blocks/IndestructibleWall.tscn")
-const WALL_OFFSET: Vector3 = Vector3(0.5, 0.0, 0.5)
+const OFFSET: Vector3 = Vector3(0.5, 0.0, 0.5)
 
 var grid: Array = []
 
@@ -40,7 +40,15 @@ func place_wall(x: int, z: int) -> void:
 	wall.position = grid_to_world(x, z)
 
 func grid_to_world(x: int, z: int) -> Vector3:
-	return Vector3(x, 1, z) + WALL_OFFSET
+	return Vector3(x, 1, z) + OFFSET
+
+func world_to_grid(from_position : Vector3):
+	var x = int(floor(from_position.x))
+	var y = int(floor(from_position.z))
+	
+	return Vector2(x, y)
+	
+
 
 func is_free(x: int, y: int) -> bool :
 	if x < 0 or x >= grid_width or y < 0 or y >= grid_height :
