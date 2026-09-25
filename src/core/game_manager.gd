@@ -3,9 +3,10 @@ extends Node
 @onready var camera = $"../Camera3D"
 @onready var map = $"../Map"
 @onready var players_container = $"../Players"
+
 const PLAYER_SCENE : PackedScene = preload("res://src/entities/player/player.tscn")
 const BOMB_SCENE : PackedScene = preload("res://src/entities/bomb/bomb.tscn")
-
+const CELLS_BETWEEN_PLAYER_AND_BOMB : int = 1
 @onready var spawns = [$"../Players/spawns/spawn1", $"../Players/spawns/spawn2"]
 
 
@@ -29,14 +30,15 @@ func _ready() -> void:
 		
 func _on_player_bomb_requested(player : Player):
 	var player_coords_on_grid : Vector2 = map.world_to_grid(player.global_position)
+	var bomb_coords_on_grid = Vector2(player_coords_on_grid.x + CELLS_BETWEEN_PLAYER_AND_BOMB, player_coords_on_grid.y)
 	#If we can put the bomb
-	if map.is_free(player_coords_on_grid.x, player_coords_on_grid.y):
+	if map.is_free(bomb_coords_on_grid.x, bomb_coords_on_grid.y):
 		#Add bomb in container
 		var bomb  = BOMB_SCENE.instantiate()
 		bombs_container.add_child(bomb)
 		bomb.body_touched.connect(_on_bomb_body_touched)
 		#Placing the bomb using the coords of the grid and adjusting with the offset
-		bomb.place_bomb(Vector3(player_coords_on_grid.x, 1, player_coords_on_grid.y) + map.OFFSET)
+		bomb.place_bomb(Vector3(bomb_coords_on_grid.x, 1, bomb_coords_on_grid.y) + map.OFFSET)
 		 
 		
 func _on_bomb_body_touched(body_name: String, group: Array[StringName]) -> void:
