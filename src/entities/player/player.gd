@@ -2,21 +2,22 @@ class_name Player
 extends CharacterBody3D
 
 #Signal emitted upon the player's death
-signal dead
+signal dead(player : Player)
 #Signal emitted when the player loses a health point
-signal lost_hp
+signal lost_hp(player : Player)
 #Signal emitted when the player wants to put a bomb
 signal bomb_requested(player : Player)
 
 const DEFAULT_HEALTH_POINTS = 3
-const SPEED = 10
+const SPEED = 5
 
 var health_points : int = DEFAULT_HEALTH_POINTS
 var facing_direction : Vector2 
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
-func spawn(position : Vector3, facing_direction : Vector2) -> void: 
+func spawn(position : Vector3, facing_direction : Vector2) -> void:
+	_hide_player(false)
 	set_position(position)
 	set_facing_direction(facing_direction)
 	
@@ -29,12 +30,12 @@ func reset_health(new_health : int = DEFAULT_HEALTH_POINTS) -> void:
 func take_damage(amount : int) -> void:
 	if !is_alive():
 		return
+	_hide_player(true)
 	health_points -= amount
-	emit_signal("lost_hp")
-	print("Touché : ", health_points, "HP")
+	emit_signal("lost_hp",self)
 	#Player dies
 	if health_points <= 0:
-		emit_signal("dead")
+		emit_signal("dead",self)
 
 ## Sets the player's health to zero and removes them from the scene.
 func kill() -> void:
@@ -89,3 +90,12 @@ func set_facing_direction(direction: Vector2) -> void:
 	facing_direction = direction
 	var direction_3d := Vector3(direction.x,0,direction.y)
 	look_at(global_position + direction_3d,Vector3.UP)
+	
+func _hide_player(hide : bool) -> void :
+	if hide:
+		hide()
+		#Disable collision
+		$CollisionShape3D.set_deferred("disabled", true)
+	else:
+		show()
+		$CollisionShape3D.set_deferred("disabled", false)

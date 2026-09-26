@@ -21,8 +21,7 @@ func _on_player_bomb_requested(player : Player):
 	
 		
 func _on_bomb_body_touched(body : Node3D) -> void:
-	#Touched player
-	if body.is_in_group("player"):
+	if body.is_in_group("Player"):
 		var player = body as Player
 		if player:
 			player.take_damage(BOMB_DAMAGE)
