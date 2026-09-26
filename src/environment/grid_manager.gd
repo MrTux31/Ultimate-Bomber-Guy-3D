@@ -7,7 +7,7 @@ extends Node
 const WALL_SCENE := preload("res://src/environment/blocks/IndestructibleWall.tscn")
 const OFFSET: Vector3 = Vector3(0.5, 0.0, 0.5)
 const WALL_UNBREAKABLE := preload("res://src/environment/blocks/IndestructibleWall.tscn")
-const WALL_BREAKABLE := preload("res://src/environment/blocks/MursCassables.tscn")
+const WALL_BREAKABLE := preload("res://src/environment/blocks/DesctructibleWall.tscn")
 
 var grid: Array = []
 
