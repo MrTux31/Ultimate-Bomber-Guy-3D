@@ -41,6 +41,7 @@ func generate_destructible_wall()->void:
 	for x in range(1, grid_width - 1):
 		for z in range(1, grid_height - 1):
 			if is_free(x,z) and randi_range(0,100) > 50 and not ((x == 1 and z == 2) or (x == 2 and z == 1) or (x==1 and z ==1)):
+				grid[x][z] = false
 				place_breakable_wall(x,z)
 
 
