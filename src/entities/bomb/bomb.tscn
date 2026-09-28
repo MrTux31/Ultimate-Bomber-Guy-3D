@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dx0rag4yox10r" path="res://src/entities/bomb/bomb.gd" id="1_vdnye"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptvng"]
-albedo_color = Color(1, 0, 0, 1)
+albedo_color = Color(0, 0, 0, 1)
 emission_enabled = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_qgikj"]
@@ -19,11 +19,21 @@ material = SubResource("StandardMaterial3D_ptvng")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lqre3"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_8xqqd"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdnye"]
 albedo_color = Color(1, 0.24313726, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ptvng"]
 material = SubResource("StandardMaterial3D_vdnye")
+size = Vector3(1, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vpw2c"]
+albedo_color = Color(1, 0.24313726, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_52ky6"]
+material = SubResource("StandardMaterial3D_vpw2c")
+size = Vector3(1, 0.9, 1)
 
 [node name="Bomb" type="Node3D" unique_id=1387062506]
 script = ExtResource("1_vdnye")
@@ -58,6 +68,9 @@ shape = SubResource("BoxShape3D_qgikj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 shape = SubResource("BoxShape3D_lqre3")
 
+[node name="Center" type="CollisionShape3D" parent="Projections/ProjectionsArea" unique_id=584229011]
+shape = SubResource("BoxShape3D_8xqqd")
+
 [node name="RightMesh" type="MeshInstance3D" parent="Projections" unique_id=1621216329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
 mesh = SubResource("BoxMesh_ptvng")
@@ -73,5 +86,8 @@ mesh = SubResource("BoxMesh_ptvng")
 [node name="TopMesh" type="MeshInstance3D" parent="Projections" unique_id=1090867822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 mesh = SubResource("BoxMesh_ptvng")
+
+[node name="Center" type="MeshInstance3D" parent="Projections" unique_id=1509368316]
+mesh = SubResource("BoxMesh_52ky6")
 
 [connection signal="body_entered" from="Projections/ProjectionsArea" to="." method="_on_projections_body_body_entered"]
