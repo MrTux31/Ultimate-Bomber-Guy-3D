@@ -12,14 +12,19 @@ material = SubResource("StandardMaterial3D_ptvng")
 [sub_resource type="SphereShape3D" id="SphereShape3D_lqre3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vdnye"]
+size = Vector3(0.95, 1, 0.95)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ptvng"]
+size = Vector3(0.95, 1, 0.95)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qgikj"]
+size = Vector3(0.95, 1, 0.95)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lqre3"]
+size = Vector3(0.95, 1, 0.95)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8xqqd"]
+size = Vector3(0.95, 1, 0.95)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdnye"]
 albedo_color = Color(1, 0.24313726, 0, 1)

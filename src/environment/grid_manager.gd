@@ -44,12 +44,10 @@ func generate_destructible_wall()->void:
 				grid[x][z] = false
 				place_breakable_wall(x,z)
 
-
 func place_breakable_wall(x: int, z: int) -> void:
 	var wall := WALL_BREAKABLE.instantiate()
 	add_child(wall)
 	wall.position = grid_to_world(x, z)
-
 
 func place_wall(x: int, z: int) -> void:
 	var wall := WALL_UNBREAKABLE.instantiate()
@@ -64,10 +62,13 @@ func world_to_grid(from_position : Vector3):
 	var y = int(floor(from_position.z))
 	
 	return Vector2(x, y)
-	
-
 
 func is_free(x: int, y: int) -> bool :
 	if x < 0 or x >= grid_width or y < 0 or y >= grid_height :
 		return false
 	return grid[x][y]
+
+func free_case(x: int, y: int) -> void:
+	if x < 0 or x >= grid_width or y < 0 or y >= grid_height :
+		return
+	grid[x][y] = true
