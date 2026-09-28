@@ -53,7 +53,6 @@ func take_damage(amount : int) -> void:
 
 ## Sets the player's health to zero and removes them from the scene.
 func kill() -> void:
-	health_points = 0
 	queue_free()
 
 ## Returns true if the player's health is greater than zero.	
