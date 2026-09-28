@@ -15,7 +15,8 @@ var rigid_body
 
 signal body_touched(body : Node3D)
 
-#@onready var raycast := $RayCast3D
+signal enemy_dead(body : Node3D)
+
 @onready var grid_manager: GridManager = get_tree().current_scene.get_node("Map")
 
 func _ready() -> void:
@@ -29,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	
 	if vivant:
 		if Input.is_key_pressed(KEY_X):
-			ragdoll()
+			kill()
 			return
 
 		# Distance parcourue pendant cette frame
@@ -121,8 +122,8 @@ func ragdoll() -> void:
 	queue_free()
 	
 func kill() -> void:
+	enemy_dead.emit()
 	ragdoll()
-	
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	body_touched.emit(body)

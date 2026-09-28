@@ -3,6 +3,7 @@ extends Node
 
 @export var grid_width: int = 15
 @export var grid_height: int = 13
+@export var SIZE_SPAWN_VOID: int = 4
 
 const WALL_SCENE := preload("res://src/environment/blocks/IndestructibleWall.tscn")
 const OFFSET: Vector3 = Vector3(0.5, 0.0, 0.5)
@@ -40,7 +41,7 @@ func generate_pillars() -> void:
 func generate_destructible_wall()->void:
 	for x in range(1, grid_width - 1):
 		for z in range(1, grid_height - 1):
-			if is_free(x,z) and randi_range(0,100) > 50 and not ((x == 1 and z == 2) or (x == 2 and z == 1) or (x==1 and z ==1)):
+			if is_free(x,z) and randi_range(0,100) > 50 and not (x <= SIZE_SPAWN_VOID and z <= SIZE_SPAWN_VOID):
 				grid[x][z] = false
 				place_breakable_wall(x,z)
 
@@ -63,10 +64,11 @@ func world_to_grid(from_position : Vector3):
 	
 	return Vector2(x, y)
 
-func is_free(x: int, y: int) -> bool :
-	if x < 0 or x >= grid_width or y < 0 or y >= grid_height :
+func is_free(x: int, z: int) -> bool :
+	if x < 0 or x >= grid_width or z < 0 or z >= grid_height :
 		return false
-	return grid[x][y]
+	return grid[x][z]
+
 
 func free_case(x: int, y: int) -> void:
 	if x < 0 or x >= grid_width or y < 0 or y >= grid_height :

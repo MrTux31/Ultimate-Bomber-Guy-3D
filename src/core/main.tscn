@@ -31,6 +31,7 @@ script = ExtResource("2_q2b63")
 [node name="EnemyManager" type="Node" parent="GameManager" unique_id=795159249]
 script = ExtResource("3_nxx65")
 enemy_scene = ExtResource("7_nxx65")
+enemy_count = 7
 
 [node name="Player1RespawnTimer" type="Timer" parent="GameManager" unique_id=1520753417]
 wait_time = 0.5
