@@ -48,3 +48,4 @@ func _on_enemy_body_touched(body : Node3D) -> void:
 		var player = body as Player
 		if player:
 			player.take_damage(ENEMY_DAMAGE)
+			
