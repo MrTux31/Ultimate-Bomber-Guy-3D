@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://buesopyg6fcl5"]
 
 [ext_resource type="Script" uid="uid://dygsihjvaiw23" path="res://src/environment/grid_manager.gd" id="1_0y5cd"]
+[ext_resource type="Texture2D" uid="uid://cdvnh1ifd23gl" path="res://assets/textures/grass.jpg" id="2_0lvl8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0y5cd"]
 size = Vector3(15, 1, 13)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5inwj"]
-albedo_color = Color(0.027007349, 0.23426607, 0.14480433, 1)
+albedo_color = Color(0.1915232, 0.4962322, 9.62615e-08, 1)
+albedo_texture = ExtResource("2_0lvl8")
 
 [sub_resource type="BoxMesh" id="BoxMesh_senbt"]
 material = SubResource("StandardMaterial3D_5inwj")

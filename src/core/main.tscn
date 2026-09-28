@@ -35,19 +35,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1.5, 11.5)
 
 [node name="Bombs" type="Node" parent="." unique_id=1372485992]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2033095302]
-transform = Transform3D(1, 0, 0, 0, -0.041806005, 0.9991258, 0, -0.9991258, -0.041806005, 0, 35.931965, -4.664136)
-light_energy = 1.992
-light_size = 0.07
-spot_range = 163.003
-spot_attenuation = 0.0
-spot_angle = 61.74
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2140057085]
 transform = Transform3D(1, 0, 0, 0, 0.6201077, 0.7845167, 0, -0.7845167, 0.6201077, 0, 9.491304, 2.38)
 rotation_edit_mode = 2
 script = ExtResource("2_ukt3u")
 
 [node name="Map" parent="." unique_id=1710026948 instance=ExtResource("6_q2b63")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=150977473]
+transform = Transform3D(0.94852835, -0.13973714, -0.2841962, 0.31669223, 0.41852832, 0.85119927, 0, -0.8973894, 0.44123966, 0, 24.592733, 0)
+light_energy = 2.079
+light_indirect_energy = 9.856
+shadow_enabled = true
+shadow_opacity = 0.75
+shadow_blur = 5.437
 
 [connection signal="timeout" from="GameManager/Player1RespawnTimer" to="GameManager" method="_on_player_1_respawn_timer_timeout"]
