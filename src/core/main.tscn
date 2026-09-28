@@ -5,7 +5,20 @@
 [ext_resource type="Script" uid="uid://5e73x6uiewgj" path="res://src/core/camera_follow.gd" id="2_ukt3u"]
 [ext_resource type="Script" uid="uid://cb37nvg3v2qsb" path="res://src/core/enemy_manager.gd" id="3_nxx65"]
 [ext_resource type="PackedScene" uid="uid://buesopyg6fcl5" path="res://src/environment/map.tscn" id="6_q2b63"]
+[ext_resource type="Texture2D" uid="uid://mwha17cdgiep" path="res://assets/textures/anime-style-clouds.jpg" id="7_2uitn"]
 [ext_resource type="PackedScene" uid="uid://dlr46inkii76g" path="res://src/entities/enemies/enemy.tscn" id="7_nxx65"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_q2b63"]
+panorama = ExtResource("7_2uitn")
+
+[sub_resource type="Sky" id="Sky_nxx65"]
+sky_material = SubResource("PanoramaSkyMaterial_q2b63")
+
+[sub_resource type="Environment" id="Environment_q2b63"]
+background_mode = 2
+sky = SubResource("Sky_nxx65")
+sky_custom_fov = 34.5
+sky_rotation = Vector3(0, -3.185226, 0)
 
 [node name="Main" type="Node3D" unique_id=403757761]
 
@@ -49,5 +62,8 @@ light_indirect_energy = 9.856
 shadow_enabled = true
 shadow_opacity = 0.75
 shadow_blur = 5.437
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1102345637]
+environment = SubResource("Environment_q2b63")
 
 [connection signal="timeout" from="GameManager/Player1RespawnTimer" to="GameManager" method="_on_player_1_respawn_timer_timeout"]
