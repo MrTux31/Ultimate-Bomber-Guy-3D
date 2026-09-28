@@ -2,8 +2,8 @@ class_name Bomb
 extends Node3D
 
 const TIMER_BEFORE_EXPLODE: float = 1.0
-const TIMER_ANIMTION_EXPLOSION: float = 2.0
-const TIMER_REMAINING_AFTER_EXPLODED: float = 2.0
+const TIMER_ANIMTION_EXPLOSION: float = 1.0
+const TIMER_REMAINING_AFTER_EXPLODED: float = 1.0
 
 @onready var mesh: MeshInstance3D = $BombMesh
 @onready var projections: Node3D = $Projections
@@ -12,6 +12,8 @@ const TIMER_REMAINING_AFTER_EXPLODED: float = 2.0
 signal body_touched(body : Node3D)
 
 func _ready() -> void:
+	mesh.visible = true
+	mesh.mesh.material.albedo_color = Color.BLACK
 	enable_collision_explosion(false)
 	visible = false
 
@@ -28,9 +30,11 @@ func place_bomb(to_position: Vector3, rayon: int = 1) -> void:
 
 # Fait exploser la bombe
 func explode() -> void:
+	
 	var tween := create_tween()
-	tween.tween_property(mesh.mesh.material, "albedo_color", Color.WHITE, TIMER_ANIMTION_EXPLOSION)
+	tween.tween_property(mesh.mesh.material, "albedo_color", Color.RED, TIMER_ANIMTION_EXPLOSION)
 	await tween.finished
+	mesh.visible = false
 	
 	enable_collision_explosion(true)
 	await get_tree().create_timer(TIMER_REMAINING_AFTER_EXPLODED).timeout
