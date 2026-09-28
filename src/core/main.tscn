@@ -68,7 +68,4 @@ shadow_blur = 5.437
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1102345637]
 environment = SubResource("Environment_q2b63")
 
-[node name="Bonus" type="Node" parent="." unique_id=648706749]
-
-[connection signal="wall_destroyed" from="GameManager/BombManager" to="GameManager/BonusManager" method="_on_bomb_manager_wall_destroyed"]
 [connection signal="timeout" from="GameManager/Player1RespawnTimer" to="GameManager" method="_on_player_1_respawn_timer_timeout"]
