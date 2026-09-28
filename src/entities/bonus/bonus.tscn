@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://yatkf3vh8p0j"]
+
+[ext_resource type="Script" uid="uid://6diyfvtnatqo" path="res://src/entities/bonus/bonus.gd" id="1_p2gsp"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f0tpf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p2gsp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ioh6m"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_p4wxa"]
+material = SubResource("StandardMaterial3D_ioh6m")
+
+[node name="Bonus" type="Node3D" unique_id=1257018774]
+script = ExtResource("1_p2gsp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1784863514]
+collision_layer = 16
+collision_mask = 4
+physics_material_override = SubResource("PhysicsMaterial_f0tpf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=259790787]
+shape = SubResource("SphereShape3D_p2gsp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=495832822]
+mesh = SubResource("SphereMesh_p4wxa")
