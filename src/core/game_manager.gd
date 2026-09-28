@@ -32,15 +32,13 @@ func create_player(spawn : int) -> void:
 	
 	#Adding the timer
 	respawn_timers[player_1] = player1_respawn_timer
-	print(player_1.global_position)
 	
 func _on_player_lost_hp(player : Player) -> void :
 	#Start timer for the respawn of the player
 	respawn_timers[player].start()
 
 func _on_player_1_respawn_timer_timeout() -> void:
-	player_1.spawn(spawns[SPAWN_INDEX].position, Vector2.RIGHT)
+	player_1.respawn(spawns[SPAWN_INDEX].position, Vector2.RIGHT)
  
-
 func _on_player_dead(_player : Player) -> void:
 	print("Joueur mort")
