@@ -9,6 +9,22 @@ emission_enabled = true
 [sub_resource type="SphereMesh" id="SphereMesh_qgikj"]
 material = SubResource("StandardMaterial3D_ptvng")
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_vdnye"]
+material = SubResource("StandardMaterial3D_ptvng")
+top_radius = 0.2
+bottom_radius = 0.17
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgikj"]
+albedo_color = Color(0.48505253, 0.31599584, 0.046482913, 1)
+emission_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lqre3"]
+material = SubResource("StandardMaterial3D_qgikj")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.5
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_lqre3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vdnye"]
@@ -45,6 +61,14 @@ script = ExtResource("1_vdnye")
 
 [node name="BombMesh" type="MeshInstance3D" parent="." unique_id=724130274]
 mesh = SubResource("SphereMesh_qgikj")
+
+[node name="BombMesh2" type="MeshInstance3D" parent="BombMesh" unique_id=1766733955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45892996, 0)
+mesh = SubResource("CylinderMesh_vdnye")
+
+[node name="BombMesh3" type="MeshInstance3D" parent="BombMesh" unique_id=843586202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49830914, 0)
+mesh = SubResource("CylinderMesh_lqre3")
 
 [node name="BombBody" type="CharacterBody3D" parent="." unique_id=1756282505]
 

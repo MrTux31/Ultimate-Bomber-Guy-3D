@@ -9,4 +9,4 @@ func setup(_node_to_follow : Node3D)-> void:
 
 func _process(delta: float) -> void:
 	position.x = node_to_follow.position.x
-	position.z = node_to_follow.position.z
+	position.z = node_to_follow.position.z + 4
