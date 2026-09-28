@@ -3,6 +3,7 @@ extends Node
 @onready var camera = $"../Camera3D"
 @onready var players_container = $"../Players"
 @onready var player1_respawn_timer = $Player1RespawnTimer
+@onready var enemy_manager = $EnemyManager
 
 const PLAYER_SCENE : PackedScene = preload("res://src/entities/player/player.tscn")
 @onready var spawns = [$"../Players/spawns/spawn1", $"../Players/spawns/spawn2"]
@@ -14,6 +15,7 @@ const SPAWN_INDEX = 0
 
 func _ready() -> void:
 	create_player(SPAWN_INDEX)
+	enemy_manager.all_enemy_dead.connect(_on_all_enemies_dead)
 	
 func create_player(spawn : int) -> void:
 	#Adding player to the container
@@ -29,8 +31,6 @@ func create_player(spawn : int) -> void:
 	camera.setup(player_1)
 	#Place the player
 	player_1.spawn(spawn_marker.position, Vector2.RIGHT)
-	
-	
 	#Adding the timer
 	respawn_timers[player_1] = player1_respawn_timer
 	
@@ -43,7 +43,13 @@ func _on_player_1_respawn_timer_timeout() -> void:
 	player_1.respawn(spawns[SPAWN_INDEX].position, Vector2.RIGHT)
  
 func _on_player_dead(_player : Player) -> void:
-	game_over()
+	_game_over()
 	
-func game_over() -> void:
+func _on_all_enemies_dead() -> void:
+	_victory()
+	
+func _game_over() -> void:
 	get_tree().call_deferred("change_scene_to_file","res://src/ui/game_over.tscn")
+
+func _victory() -> void:
+	get_tree().call_deferred("change_scene_to_file","res://src/ui/victory.tscn")
