@@ -46,4 +46,4 @@ func _on_player_dead(_player : Player) -> void:
 	game_over()
 	
 func game_over() -> void:
-	get_tree().change_scene_to_file("res://src/ui/game_over.tscn")
+	get_tree().call_deferred("change_scene_to_file","res://src/ui/game_over.tscn")
