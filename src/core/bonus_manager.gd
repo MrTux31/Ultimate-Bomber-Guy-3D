@@ -26,7 +26,5 @@ func _on_bonus_collected(player : Player, bonus_type: Bonus.Type, ) -> void:
 	#The player get one extra bomb
 	if bonus_type == Bonus.Type.BOMB_COUNT:
 		player.max_bombs += 1
-		print("Bomb suplémentaire")
 	if bonus_type == Bonus.Type.BOMB_RANGE:
 		player.bomb_range += 1
-		print("Range supplémentaire")
