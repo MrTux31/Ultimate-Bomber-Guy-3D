@@ -1,7 +1,5 @@
 extends Node
 
-signal bonus_collected(bonus_type: Bonus.Type)
-
 @onready var map = $"../../Map"
 
 const BONUS_SCENE : PackedScene = preload("res://src/entities/bonus/bonus.tscn")
