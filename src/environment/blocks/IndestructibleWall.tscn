@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c4vdnrxy3lbhn"]
+
+[ext_resource type="Texture2D" uid="uid://co6s73a1v5qc" path="res://assets/textures/bricks.jpg" id="1_2ij7c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opva1"]
+albedo_texture = ExtResource("1_2ij7c")
+
+[sub_resource type="BoxMesh" id="BoxMesh_x6gfa"]
+material = SubResource("StandardMaterial3D_opva1")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6gfa"]
+
+[node name="DestructibleWall" type="StaticBody3D" unique_id=173441108 groups=["indestructible"]]
+collision_layer = 8
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=656544938]
+mesh = SubResource("BoxMesh_x6gfa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1870566084]
+shape = SubResource("BoxShape3D_x6gfa")

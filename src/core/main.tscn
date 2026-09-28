@@ -1,22 +1,25 @@
-[gd_scene format=3 uid="uid://bho8wqcl55b0w"]
+[gd_scene format=3 uid="uid://colft26h17dsq"]
 
-[ext_resource type="PackedScene" uid="uid://nfe6n3s1glnp" path="res://src/entities/player/player.tscn" id="1_avv2o"]
 [ext_resource type="Script" uid="uid://nvavt414c31l" path="res://src/core/game_manager.gd" id="1_w61mg"]
 [ext_resource type="Script" uid="uid://ddqolce32803l" path="res://src/core/bomb_manager.gd" id="2_q2b63"]
 [ext_resource type="Script" uid="uid://5e73x6uiewgj" path="res://src/core/camera_follow.gd" id="2_ukt3u"]
 [ext_resource type="Script" uid="uid://cb37nvg3v2qsb" path="res://src/core/enemy_manager.gd" id="3_nxx65"]
+[ext_resource type="Script" uid="uid://di0wekjccl85k" path="res://src/core/bonus_manager.gd" id="5_2uitn"]
+[ext_resource type="PackedScene" uid="uid://buesopyg6fcl5" path="res://src/environment/map.tscn" id="6_q2b63"]
+[ext_resource type="Texture2D" uid="uid://mwha17cdgiep" path="res://assets/textures/anime-style-clouds.jpg" id="7_2uitn"]
+[ext_resource type="PackedScene" uid="uid://dlr46inkii76g" path="res://src/entities/enemies/enemy.tscn" id="7_nxx65"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_avv2o"]
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_q2b63"]
+panorama = ExtResource("7_2uitn")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ukt3u"]
-size = Vector3(60, 2, 60)
+[sub_resource type="Sky" id="Sky_nxx65"]
+sky_material = SubResource("PanoramaSkyMaterial_q2b63")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ivtyw"]
-albedo_color = Color(0.30214053, 0.3057624, 0.5622567, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_x62ka"]
-material = SubResource("StandardMaterial3D_ivtyw")
-size = Vector3(60, 2, 60)
+[sub_resource type="Environment" id="Environment_q2b63"]
+background_mode = 2
+sky = SubResource("Sky_nxx65")
+sky_custom_fov = 34.5
+sky_rotation = Vector3(0, -3.185226, 0)
 
 [node name="Main" type="Node3D" unique_id=403757761]
 
@@ -28,31 +31,42 @@ script = ExtResource("2_q2b63")
 
 [node name="EnemyManager" type="Node" parent="GameManager" unique_id=795159249]
 script = ExtResource("3_nxx65")
+enemy_scene = ExtResource("7_nxx65")
+enemy_count = 7
 
-[node name="MockLevel" type="StaticBody3D" parent="." unique_id=1260936789]
-physics_material_override = SubResource("PhysicsMaterial_avv2o")
+[node name="Player1RespawnTimer" type="Timer" parent="GameManager" unique_id=1520753417]
+wait_time = 0.5
+one_shot = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MockLevel" unique_id=943079826]
-shape = SubResource("BoxShape3D_ukt3u")
+[node name="BonusManager" type="Node" parent="GameManager" unique_id=1483570778]
+script = ExtResource("5_2uitn")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MockLevel" unique_id=48626293]
-mesh = SubResource("BoxMesh_x62ka")
+[node name="Players" type="Node" parent="." unique_id=1810958049]
 
-[node name="Player" parent="." unique_id=1529725240 instance=ExtResource("1_avv2o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9815865, 0)
+[node name="spawns" type="Node" parent="Players" unique_id=1240910976]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2033095302]
-transform = Transform3D(1, 0, 0, 0, -0.041806005, 0.9991258, 0, -0.9991258, -0.041806005, 0, 35.931965, -4.664136)
-light_energy = 1.992
-light_size = 0.07
-spot_range = 163.003
-spot_attenuation = 0.0
-spot_angle = 61.74
+[node name="spawn1" type="Marker3D" parent="Players/spawns" unique_id=1447186445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.5, 1.5)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=2140057085 node_paths=PackedStringArray("node_to_follow")]
-transform = Transform3D(1, 0, 0, 0, 0.7707135, 0.6371818, 0, -0.6371818, 0.7707135, 0, 10.045415, 12.002999)
+[node name="spawn2" type="Marker3D" parent="Players/spawns" unique_id=1035956976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1.5, 11.5)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2140057085]
+transform = Transform3D(1, 0, 0, 0, 0.6201077, 0.7845167, 0, -0.7845167, 0.6201077, 0, 9.491304, 2.38)
 rotation_edit_mode = 2
 script = ExtResource("2_ukt3u")
-node_to_follow = NodePath("../Player")
 
-[connection signal="bomb_requested" from="Player" to="GameManager/BombManager" method="_on_player_bomb_requested"]
+[node name="Map" parent="." unique_id=1710026948 instance=ExtResource("6_q2b63")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=150977473]
+transform = Transform3D(0.94852835, -0.13973714, -0.2841962, 0.31669223, 0.41852832, 0.85119927, 0, -0.8973894, 0.44123966, 0, 24.592733, 0)
+light_energy = 2.079
+light_indirect_energy = 9.856
+shadow_enabled = true
+shadow_opacity = 0.75
+shadow_blur = 5.437
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1102345637]
+environment = SubResource("Environment_q2b63")
+
+[connection signal="timeout" from="GameManager/Player1RespawnTimer" to="GameManager" method="_on_player_1_respawn_timer_timeout"]

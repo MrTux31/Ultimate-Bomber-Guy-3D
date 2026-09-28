@@ -2,6 +2,194 @@
 
 [ext_resource type="Script" uid="uid://dx0rag4yox10r" path="res://src/entities/bomb/bomb.gd" id="1_vdnye"]
 
+[sub_resource type="Animation" id="Animation_vdnye"]
+resource_name = "Detonate"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BombMesh:mesh:material:albedo_color:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.16666667, -0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BombMesh:mesh:material:albedo_color:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BombMesh:mesh:material:albedo_color:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BombMesh:mesh:material:albedo_color:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BombMesh/BombMesh2:mesh:material:albedo_color:r")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.16666667, -0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BombMesh/BombMesh2:mesh:material:albedo_color:g")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BombMesh/BombMesh2:mesh:material:albedo_color:b")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BombMesh/BombMesh2:mesh:material:albedo_color:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="Animation" id="Animation_ptvng"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BombMesh:mesh:material:albedo_color:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BombMesh:mesh:material:albedo_color:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BombMesh:mesh:material:albedo_color:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BombMesh:mesh:material:albedo_color:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BombMesh/BombMesh2:mesh:material:albedo_color:r")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BombMesh/BombMesh2:mesh:material:albedo_color:g")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BombMesh/BombMesh2:mesh:material:albedo_color:b")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BombMesh/BombMesh2:mesh:material:albedo_color:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qgikj"]
+_data = {
+&"Detonate": SubResource("Animation_vdnye"),
+&"RESET": SubResource("Animation_ptvng")
+}
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptvng"]
 albedo_color = Color(1, 0, 0, 1)
 emission_enabled = true
@@ -9,22 +197,73 @@ emission_enabled = true
 [sub_resource type="SphereMesh" id="SphereMesh_qgikj"]
 material = SubResource("StandardMaterial3D_ptvng")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lqre3"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vdnye"]
+material = SubResource("StandardMaterial3D_lqre3")
+top_radius = 0.2
+bottom_radius = 0.17
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgikj"]
+albedo_color = Color(0.48505253, 0.31599584, 0.046482913, 1)
+emission_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lqre3"]
+material = SubResource("StandardMaterial3D_qgikj")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.5
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_lqre3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vdnye"]
-size = Vector3(3, 1, 3)
+size = Vector3(0.95, 1, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptvng"]
+size = Vector3(0.95, 1, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qgikj"]
+size = Vector3(0.95, 1, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lqre3"]
+size = Vector3(0.95, 1, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8xqqd"]
+size = Vector3(0.95, 1, 0.95)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdnye"]
 albedo_color = Color(1, 0.24313726, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ptvng"]
 material = SubResource("StandardMaterial3D_vdnye")
+size = Vector3(1, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vpw2c"]
+albedo_color = Color(1, 0.24313726, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_52ky6"]
+material = SubResource("StandardMaterial3D_vpw2c")
+size = Vector3(1, 0.9, 1)
 
 [node name="Bomb" type="Node3D" unique_id=1387062506]
 script = ExtResource("1_vdnye")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1666837496]
+libraries/ = SubResource("AnimationLibrary_qgikj")
+
 [node name="BombMesh" type="MeshInstance3D" parent="." unique_id=724130274]
 mesh = SubResource("SphereMesh_qgikj")
+
+[node name="BombMesh2" type="MeshInstance3D" parent="BombMesh" unique_id=1766733955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45892996, 0)
+mesh = SubResource("CylinderMesh_vdnye")
+
+[node name="BombMesh3" type="MeshInstance3D" parent="BombMesh" unique_id=843586202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49830914, 0)
+mesh = SubResource("CylinderMesh_lqre3")
 
 [node name="BombBody" type="CharacterBody3D" parent="." unique_id=1756282505]
 
@@ -37,23 +276,42 @@ visible = false
 [node name="ProjectionsArea" type="Area3D" parent="Projections" unique_id=1121843192]
 collision_mask = 14
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Projections/ProjectionsArea" unique_id=1297701456]
+[node name="RightCollision" type="CollisionShape3D" parent="Projections/ProjectionsArea" unique_id=1297701456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
 shape = SubResource("BoxShape3D_vdnye")
 
-[node name="ProjectionsMesh" type="MeshInstance3D" parent="Projections" unique_id=1621216329]
+[node name="BottomCollision" type="CollisionShape3D" parent="Projections/ProjectionsArea" unique_id=1907891585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+shape = SubResource("BoxShape3D_ptvng")
+
+[node name="LeftCollision" type="CollisionShape3D" parent="Projections/ProjectionsArea" unique_id=187921794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+shape = SubResource("BoxShape3D_qgikj")
+
+[node name="TopCollision" type="CollisionShape3D" parent="Projections/ProjectionsArea" unique_id=1317839627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+shape = SubResource("BoxShape3D_lqre3")
+
+[node name="Center" type="CollisionShape3D" parent="Projections/ProjectionsArea" unique_id=584229011]
+shape = SubResource("BoxShape3D_8xqqd")
+
+[node name="RightMesh" type="MeshInstance3D" parent="Projections" unique_id=1621216329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
 mesh = SubResource("BoxMesh_ptvng")
 
-[node name="ProjectionsMesh2" type="MeshInstance3D" parent="Projections" unique_id=2022877630]
+[node name="BottomMesh" type="MeshInstance3D" parent="Projections" unique_id=2022877630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 mesh = SubResource("BoxMesh_ptvng")
 
-[node name="ProjectionsMesh3" type="MeshInstance3D" parent="Projections" unique_id=2013090631]
+[node name="LeftMesh" type="MeshInstance3D" parent="Projections" unique_id=2013090631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
 mesh = SubResource("BoxMesh_ptvng")
 
-[node name="ProjectionsMesh4" type="MeshInstance3D" parent="Projections" unique_id=1090867822]
+[node name="TopMesh" type="MeshInstance3D" parent="Projections" unique_id=1090867822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 mesh = SubResource("BoxMesh_ptvng")
+
+[node name="Center" type="MeshInstance3D" parent="Projections" unique_id=1509368316]
+mesh = SubResource("BoxMesh_52ky6")
 
 [connection signal="body_entered" from="Projections/ProjectionsArea" to="." method="_on_projections_body_body_entered"]

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://buesopyg6fcl5"]
+
+[ext_resource type="Script" uid="uid://dygsihjvaiw23" path="res://src/environment/grid_manager.gd" id="1_0y5cd"]
+[ext_resource type="Texture2D" uid="uid://cdvnh1ifd23gl" path="res://assets/textures/grass.jpg" id="2_0lvl8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0y5cd"]
+size = Vector3(15, 1, 13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5inwj"]
+albedo_color = Color(0.1915232, 0.4962322, 9.62615e-08, 1)
+albedo_texture = ExtResource("2_0lvl8")
+
+[sub_resource type="BoxMesh" id="BoxMesh_senbt"]
+material = SubResource("StandardMaterial3D_5inwj")
+size = Vector3(15, 1, 13)
+
+[node name="Map" type="Node3D" unique_id=1710026948]
+script = ExtResource("1_0y5cd")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=514990268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 6.5)
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1047683942]
+shape = SubResource("BoxShape3D_0y5cd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1385436640]
+mesh = SubResource("BoxMesh_senbt")

@@ -1,17 +1,27 @@
 extends CharacterBody3D
 
-const SPEED = 5.0
-const KNOCKBACK_FORCE = 16.0
-const KNOCKBACK_UP = 20.0
+const SPEED = 2.5
+const KNOCKBACK_FORCE = 8.0
+const KNOCKBACK_UP = 10.0
 const ROTATION_FORCE = 10.0
+
+const CELL_SIZE := 1.0
 
 var direction := Vector3.ZERO
 var vivant := true
-var temps_avant_changement := 0.0
+var distance_parcourue := 0.0
 var rotation_velocity := Vector3.ZERO
 var rigid_body 
-@onready var raycast := $RayCast3D
 
+signal body_touched(body : Node3D)
+
+signal enemy_dead(body : Node3D)
+
+@onready var grid_manager: GridManager = get_tree().current_scene.get_node("Map")
+
+func _ready() -> void:
+	global_position.x = round(global_position.x)
+	global_position.z = round(global_position.z)
 
 func _physics_process(delta: float) -> void:
 	# Gravité
@@ -20,21 +30,16 @@ func _physics_process(delta: float) -> void:
 	
 	if vivant:
 		if Input.is_key_pressed(KEY_X):
-			ragdoll()
+			kill()
 			return
-		
-		# Compte à rebours
-		temps_avant_changement -= delta
 
-		# Toutes les secondes, on choisit une nouvelle direction
-		if temps_avant_changement <= 0.0:
+		# Distance parcourue pendant cette frame
+		distance_parcourue += SPEED * delta
+
+		# Une case parcourue
+		if distance_parcourue >= CELL_SIZE:
+			distance_parcourue -= CELL_SIZE
 			choisir_direction()
-			temps_avant_changement = 1.0
-			
-		if raycast.is_colliding():
-			direction = -direction
-			mettre_a_jour_rotation()
-			temps_avant_changement = 1.0
 
 		# Déplacement
 		velocity.x = direction.x * SPEED
@@ -50,23 +55,26 @@ func choisir_direction() -> void:
 		Vector3.BACK
 	]
 
-	var nouvelle_direction: Vector3 = directions.pick_random()
+	var directions_disponibles := []
+	
+	var x := roundi(global_position.x)
+	var z := roundi(global_position.z)
 
-	direction = nouvelle_direction
+	for dir in directions:
+		var next_x := x + roundi(dir.x)
+		var next_z := z + roundi(dir.z)
 
-	if direction == Vector3.LEFT:
-		rotation_degrees = Vector3(0, 180, 0)
+		if grid_manager.is_free(next_x, next_z):
+			directions_disponibles.append(dir)
 
-	elif direction == Vector3.RIGHT:
-		rotation_degrees = Vector3(0, 0, 0)
+	# Aucune direction disponible
+	if directions_disponibles.is_empty():
+		return
 
-	elif direction == Vector3.FORWARD:
-		rotation_degrees = Vector3(0, 90, 0)
+	# Choisir une direction libre au hasard
+	direction = directions_disponibles.pick_random()
 
-	elif direction == Vector3.BACK:
-		rotation_degrees = Vector3(0, -90, 0)
-		
-func mettre_a_jour_rotation() -> void:
+	# Orienter l'ennemi dans cette direction
 	if direction == Vector3.LEFT:
 		rotation_degrees.y = 180
 	elif direction == Vector3.RIGHT:
@@ -113,7 +121,9 @@ func ragdoll() -> void:
 	# Supprimer l'ancien CharacterBody
 	queue_free()
 	
-	
-	
-	
-	
+func kill() -> void:
+	enemy_dead.emit()
+	ragdoll()
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	body_touched.emit(body)

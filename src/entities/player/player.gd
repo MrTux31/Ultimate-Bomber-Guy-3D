@@ -1,42 +1,62 @@
 class_name Player
 extends CharacterBody3D
+#Timer used for the invincibility during respawn
+@onready var invincible_timer : Timer = $InvincibleTimer
+@onready var respawn_animation : AnimationPlayer = $RespawnAnimation
 
 #Signal emitted upon the player's death
-signal dead
+signal dead(player : Player)
 #Signal emitted when the player loses a health point
-signal lost_hp
+signal lost_hp(player : Player)
 #Signal emitted when the player wants to put a bomb
 signal bomb_requested(player : Player)
 
 const DEFAULT_HEALTH_POINTS = 3
-const SPEED = 10
+const SPEED = 5
 
 var health_points : int = DEFAULT_HEALTH_POINTS
+var facing_direction : Vector2 
+var is_invincible : bool = false
+#Maximum amount of bombs that the player is allowed to put (can increase with bonuses)
+@export var max_bombs : int = 1
+#The range of the player's bombs (can increase with bonuses)
+@export var bomb_range : int = 1
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
-func spawn(position : Vector3, rotation_degrees: Vector3 = self.rotation_degrees) -> void: 
-	set_position(position)
-	self.rotation_degrees = rotation_degrees
+func spawn(from_position : Vector3, from_facing_direction : Vector2) -> void:
+	_hide_player(false)
+	set_position(from_position)
+	set_facing_direction(from_facing_direction)
 
+## Respawn the player with a protection during a certain amount of time
+func respawn(from_position : Vector3, from_facing_direction : Vector2) -> void:
+	spawn(from_position, from_facing_direction)
+	is_invincible = true
+	invincible_timer.start()
+	respawn_animation.play("respawn_animation")
+	
+func _on_invincible_timer_timeout() -> void:
+	is_invincible = false
+	respawn_animation.stop()
+	
 ## Resets the player's health points. Uses the default health value if none is provided.
 func reset_health(new_health : int = DEFAULT_HEALTH_POINTS) -> void:
 	health_points = new_health
 
 ## Deals damage to the player if they are alive. Emits 'lost_hp' and 'dead' signals if necessary.
 func take_damage(amount : int) -> void:
-	if !is_alive():
+	if !is_alive() or is_invincible:
 		return
+	_hide_player(true)
 	health_points -= amount
-	emit_signal("lost_hp")
-	
+	emit_signal("lost_hp",self)
 	#Player dies
 	if health_points <= 0:
-		emit_signal("dead")
+		emit_signal("dead",self)
 
 ## Sets the player's health to zero and removes them from the scene.
 func kill() -> void:
-	health_points = 0
 	queue_free()
 
 ## Returns true if the player's health is greater than zero.	
@@ -57,31 +77,42 @@ func _physics_process(delta: float) -> void:
 	var input_dir : Vector2
 	if(Input.is_action_pressed("move_left")):
 		input_dir = Vector2.LEFT
-		rotation_degrees = Vector3(0,180,0)
 
 	elif(Input.is_action_pressed("move_right")):
 		input_dir = Vector2.RIGHT
-		rotation_degrees = Vector3(0,0,0)
 
 	elif(Input.is_action_pressed("move_up")):
 		input_dir = Vector2.UP
-		rotation_degrees = Vector3(0,90,0)
 
 	elif(Input.is_action_pressed("move_down")):
 		input_dir = Vector2.DOWN
-		rotation_degrees = Vector3(0,-90,0)
-
+	
 	var direction :=  Vector3(input_dir.x, 0, input_dir.y).normalized()
 	if direction:
+		#Rotate the body thanks to the direction that the player is facing
+		set_facing_direction(input_dir)
+		
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-
+	
 	move_and_slide()
 	
-
+## Calculates the player's rotation angle around the Y-axis based on the direction they are facing.	
+func set_facing_direction(direction: Vector2) -> void:
+	if direction == Vector2.ZERO:
+		return
+	facing_direction = direction
+	var direction_3d := Vector3(direction.x,0,direction.y)
+	look_at(global_position + direction_3d,Vector3.UP)
 	
-
-	
+func _hide_player(value : bool) -> void :
+	if value:
+		hide()
+		#Disable collision
+		$CollisionShape3D.set_deferred("disabled", true)
+	else:
+		show()
+		$CollisionShape3D.set_deferred("disabled", false)

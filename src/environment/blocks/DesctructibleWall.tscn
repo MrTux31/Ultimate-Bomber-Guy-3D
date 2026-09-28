@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://nshfll7i872u"]
+
+[ext_resource type="Script" uid="uid://bmx4i5cap8xnm" path="res://src/environment/blocks/destructible_wall.gd" id="1_qcbsw"]
+[ext_resource type="Texture2D" uid="uid://co6s73a1v5qc" path="res://assets/textures/bricks.jpg" id="2_soxpt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iw1iw"]
+albedo_color = Color(0.6162786, 1.311563e-06, 1.92523e-07, 1)
+albedo_texture = ExtResource("2_soxpt")
+
+[sub_resource type="BoxMesh" id="BoxMesh_iw1iw"]
+material = SubResource("StandardMaterial3D_iw1iw")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s3ppr"]
+
+[node name="DestructibleWall" type="StaticBody3D" unique_id=1807499272 groups=["DestructibleWall"]]
+collision_layer = 8
+script = ExtResource("1_qcbsw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=441970082]
+mesh = SubResource("BoxMesh_iw1iw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=172624725]
+shape = SubResource("BoxShape3D_s3ppr")
