@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://5e73x6uiewgj" path="res://src/core/camera_follow.gd" id="2_ukt3u"]
 [ext_resource type="Script" uid="uid://cb37nvg3v2qsb" path="res://src/core/enemy_manager.gd" id="3_nxx65"]
 [ext_resource type="PackedScene" uid="uid://buesopyg6fcl5" path="res://src/environment/map.tscn" id="6_q2b63"]
+[ext_resource type="PackedScene" uid="uid://dlr46inkii76g" path="res://src/entities/enemies/enemy.tscn" id="7_nxx65"]
 
 [node name="Main" type="Node3D" unique_id=403757761]
 
@@ -16,6 +17,7 @@ script = ExtResource("2_q2b63")
 
 [node name="EnemyManager" type="Node" parent="GameManager" unique_id=795159249]
 script = ExtResource("3_nxx65")
+enemy_scene = ExtResource("7_nxx65")
 
 [node name="Player1RespawnTimer" type="Timer" parent="GameManager" unique_id=1520753417]
 wait_time = 0.5

@@ -16,10 +16,10 @@ var facing_direction : Vector2
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
-func spawn(position : Vector3, facing_direction : Vector2) -> void:
+func spawn(from_position : Vector3, from_facing_direction : Vector2) -> void:
 	_hide_player(false)
-	set_position(position)
-	set_facing_direction(facing_direction)
+	set_position(from_position)
+	set_facing_direction(from_facing_direction)
 	
 	
 ## Resets the player's health points. Uses the default health value if none is provided.
@@ -91,8 +91,8 @@ func set_facing_direction(direction: Vector2) -> void:
 	var direction_3d := Vector3(direction.x,0,direction.y)
 	look_at(global_position + direction_3d,Vector3.UP)
 	
-func _hide_player(hide : bool) -> void :
-	if hide:
+func _hide_player(value : bool) -> void :
+	if value:
 		hide()
 		#Disable collision
 		$CollisionShape3D.set_deferred("disabled", true)
