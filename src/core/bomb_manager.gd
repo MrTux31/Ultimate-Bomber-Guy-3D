@@ -2,6 +2,8 @@ extends Node
 
 @onready var map = $"../../Map"
 
+signal wall_destroyed(grid_position: Vector2)
+
 const BOMB_SCENE : PackedScene = preload("res://src/entities/bomb/bomb.tscn")
 const BOMB_DAMAGE = 1 #Affects -1 HP to the player
 const CELLS_BETWEEN_PLAYER_AND_BOMB : int = 1 #The bomb will be dropped 1 cell after the player
@@ -37,6 +39,7 @@ func _on_bomb_body_touched(body : Node3D) -> void:
 			brick.destroy()
 			#Free the case of the brick on the grid
 			map.free_case(brick_position.x, brick_position.y)
+			wall_destroyed.emit(brick_position)
 			
 ## Called when a bomb has exploded, removing it from the memory so the player can put an other one
 func _on_bomb_exploded(bomb : Bomb) -> void:

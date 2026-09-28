@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ddqolce32803l" path="res://src/core/bomb_manager.gd" id="2_q2b63"]
 [ext_resource type="Script" uid="uid://5e73x6uiewgj" path="res://src/core/camera_follow.gd" id="2_ukt3u"]
 [ext_resource type="Script" uid="uid://cb37nvg3v2qsb" path="res://src/core/enemy_manager.gd" id="3_nxx65"]
+[ext_resource type="Script" uid="uid://di0wekjccl85k" path="res://src/core/bonus_manager.gd" id="5_2uitn"]
 [ext_resource type="PackedScene" uid="uid://buesopyg6fcl5" path="res://src/environment/map.tscn" id="6_q2b63"]
 [ext_resource type="Texture2D" uid="uid://mwha17cdgiep" path="res://assets/textures/anime-style-clouds.jpg" id="7_2uitn"]
 [ext_resource type="PackedScene" uid="uid://dlr46inkii76g" path="res://src/entities/enemies/enemy.tscn" id="7_nxx65"]
@@ -36,6 +37,9 @@ enemy_scene = ExtResource("7_nxx65")
 wait_time = 0.5
 one_shot = true
 
+[node name="BonusManager" type="Node" parent="GameManager" unique_id=1483570778]
+script = ExtResource("5_2uitn")
+
 [node name="Players" type="Node" parent="." unique_id=1810958049]
 
 [node name="spawns" type="Node" parent="Players" unique_id=1240910976]
@@ -64,4 +68,7 @@ shadow_blur = 5.437
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1102345637]
 environment = SubResource("Environment_q2b63")
 
+[node name="Bonus" type="Node" parent="." unique_id=648706749]
+
+[connection signal="wall_destroyed" from="GameManager/BombManager" to="GameManager/BonusManager" method="_on_bomb_manager_wall_destroyed"]
 [connection signal="timeout" from="GameManager/Player1RespawnTimer" to="GameManager" method="_on_player_1_respawn_timer_timeout"]
