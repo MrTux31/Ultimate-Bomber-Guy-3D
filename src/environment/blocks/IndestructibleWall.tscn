@@ -10,7 +10,7 @@ material = SubResource("StandardMaterial3D_opva1")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x6gfa"]
 
-[node name="MursIndestructibles" type="StaticBody3D" unique_id=173441108 groups=["indestructible"]]
+[node name="DestructibleWall" type="StaticBody3D" unique_id=173441108 groups=["indestructible"]]
 collision_layer = 8
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=656544938]

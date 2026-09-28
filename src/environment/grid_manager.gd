@@ -10,6 +10,9 @@ const OFFSET: Vector3 = Vector3(0.5, 0.0, 0.5)
 const WALL_UNBREAKABLE := preload("res://src/environment/blocks/IndestructibleWall.tscn")
 const WALL_BREAKABLE := preload("res://src/environment/blocks/DesctructibleWall.tscn")
 
+#Signal emitted when a brick is destroyed
+signal wall_destroyed(wall : DestructibleWall) 
+
 var grid: Array = []
 
 func _ready() -> void:
@@ -48,6 +51,7 @@ func generate_destructible_wall()->void:
 func place_breakable_wall(x: int, z: int) -> void:
 	var wall := WALL_BREAKABLE.instantiate()
 	add_child(wall)
+	wall.destroyed.connect(_on_destructible_wall_destroyed)
 	wall.position = grid_to_world(x, z)
 
 func place_wall(x: int, z: int) -> void:
@@ -74,3 +78,7 @@ func free_case(x: int, y: int) -> void:
 	if x < 0 or x >= grid_width or y < 0 or y >= grid_height :
 		return
 	grid[x][y] = true
+	
+func _on_destructible_wall_destroyed(wall : DestructibleWall) -> void:
+	wall_destroyed.emit(wall)
+	

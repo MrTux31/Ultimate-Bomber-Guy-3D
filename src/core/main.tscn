@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ddqolce32803l" path="res://src/core/bomb_manager.gd" id="2_q2b63"]
 [ext_resource type="Script" uid="uid://5e73x6uiewgj" path="res://src/core/camera_follow.gd" id="2_ukt3u"]
 [ext_resource type="Script" uid="uid://cb37nvg3v2qsb" path="res://src/core/enemy_manager.gd" id="3_nxx65"]
+[ext_resource type="Script" uid="uid://di0wekjccl85k" path="res://src/core/bonus_manager.gd" id="5_2uitn"]
 [ext_resource type="PackedScene" uid="uid://buesopyg6fcl5" path="res://src/environment/map.tscn" id="6_q2b63"]
 [ext_resource type="Texture2D" uid="uid://mwha17cdgiep" path="res://assets/textures/anime-style-clouds.jpg" id="7_2uitn"]
 [ext_resource type="PackedScene" uid="uid://dlr46inkii76g" path="res://src/entities/enemies/enemy.tscn" id="7_nxx65"]
@@ -37,6 +38,9 @@ enemy_count = 7
 wait_time = 0.5
 one_shot = true
 
+[node name="BonusManager" type="Node" parent="GameManager" unique_id=1483570778]
+script = ExtResource("5_2uitn")
+
 [node name="Players" type="Node" parent="." unique_id=1810958049]
 
 [node name="spawns" type="Node" parent="Players" unique_id=1240910976]
@@ -46,8 +50,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.5, 1.5)
 
 [node name="spawn2" type="Marker3D" parent="Players/spawns" unique_id=1035956976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1.5, 11.5)
-
-[node name="Bombs" type="Node" parent="." unique_id=1372485992]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2140057085]
 transform = Transform3D(1, 0, 0, 0, 0.6201077, 0.7845167, 0, -0.7845167, 0.6201077, 0, 9.491304, 2.38)

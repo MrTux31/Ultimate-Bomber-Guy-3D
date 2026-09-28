@@ -12,6 +12,7 @@ const TIMER_REMAINING_AFTER_EXPLODED: float = 1.0
 @onready var animationPlayer: AnimationPlayer = $AnimationPlayer
 
 signal body_touched(body : Node3D)
+signal exploded(bomb : Bomb)
 
 func _ready() -> void:
 	mesh.mesh.material.albedo_color = Color.BLACK
@@ -46,7 +47,7 @@ func explode() -> void:
 	
 	enable_collision_explosion(true)
 	await get_tree().create_timer(TIMER_REMAINING_AFTER_EXPLODED).timeout
-	
+	emit_signal("exploded", self)
 	queue_free()
 
 # Définit le rayon d'explosion
