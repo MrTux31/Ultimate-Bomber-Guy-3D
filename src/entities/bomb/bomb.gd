@@ -6,14 +6,23 @@ const TIMER_ANIMTION_EXPLOSION: float = 1.0
 const TIMER_REMAINING_AFTER_EXPLODED: float = 1.0
 
 @onready var mesh: MeshInstance3D = $BombMesh
+@onready var mesh2: MeshInstance3D = $BombMesh/BombMesh2
 @onready var projections: Node3D = $Projections
 @onready var projectionsArea: Area3D = $Projections/ProjectionsArea
+@onready var animationPlayer: AnimationPlayer = $AnimationPlayer
 
 signal body_touched(body : Node3D)
 
 func _ready() -> void:
-	mesh.visible = true
 	mesh.mesh.material.albedo_color = Color.BLACK
+	mesh2.mesh.material.albedo_color = Color.BLACK
+	
+	mesh.mesh = mesh.mesh.duplicate()
+	mesh.mesh.material = mesh.mesh.material.duplicate()
+	mesh2.mesh = mesh2.mesh.duplicate()
+	mesh2.mesh.material = mesh2.mesh.material.duplicate()
+	
+	mesh.visible = true
 	enable_collision_explosion(false)
 	visible = false
 
@@ -30,10 +39,9 @@ func place_bomb(to_position: Vector3, rayon: int = 1) -> void:
 
 # Fait exploser la bombe
 func explode() -> void:
+	animationPlayer.play("Detonate")
+	await animationPlayer.animation_finished
 	
-	var tween := create_tween()
-	tween.tween_property(mesh.mesh.material, "albedo_color", Color.RED, TIMER_ANIMTION_EXPLOSION)
-	await tween.finished
 	mesh.visible = false
 	
 	enable_collision_explosion(true)

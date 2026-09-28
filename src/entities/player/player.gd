@@ -1,5 +1,8 @@
 class_name Player
 extends CharacterBody3D
+#Timer used for the invincibility during respawn
+@onready var invincible_timer : Timer = $InvincibleTimer
+@onready var respawn_animation : AnimationPlayer = $RespawnAnimation
 
 #Signal emitted upon the player's death
 signal dead(player : Player)
@@ -13,6 +16,7 @@ const SPEED = 5
 
 var health_points : int = DEFAULT_HEALTH_POINTS
 var facing_direction : Vector2 
+var is_invincible : bool = false
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
@@ -20,7 +24,17 @@ func spawn(from_position : Vector3, from_facing_direction : Vector2) -> void:
 	_hide_player(false)
 	set_position(from_position)
 	set_facing_direction(from_facing_direction)
+
+## Respawn the player with a protection during a certain amount of time
+func respawn(from_position : Vector3, from_facing_direction : Vector2) -> void:
+	spawn(from_position, from_facing_direction)
+	is_invincible = true
+	invincible_timer.start()
+	respawn_animation.play("respawn_animation")
 	
+func _on_invincible_timer_timeout() -> void:
+	is_invincible = false
+	respawn_animation.stop()
 	
 ## Resets the player's health points. Uses the default health value if none is provided.
 func reset_health(new_health : int = DEFAULT_HEALTH_POINTS) -> void:
@@ -28,7 +42,7 @@ func reset_health(new_health : int = DEFAULT_HEALTH_POINTS) -> void:
 
 ## Deals damage to the player if they are alive. Emits 'lost_hp' and 'dead' signals if necessary.
 func take_damage(amount : int) -> void:
-	if !is_alive():
+	if !is_alive() or is_invincible:
 		return
 	_hide_player(true)
 	health_points -= amount
@@ -39,7 +53,6 @@ func take_damage(amount : int) -> void:
 
 ## Sets the player's health to zero and removes them from the scene.
 func kill() -> void:
-	health_points = 0
 	queue_free()
 
 ## Returns true if the player's health is greater than zero.	
