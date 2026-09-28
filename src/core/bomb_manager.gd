@@ -28,4 +28,7 @@ func _on_bomb_body_touched(body : Node3D) -> void:
 	if body.is_in_group("DestructibleWall"):
 		var brick = body as DestructibleWall
 		if brick:
-			brick.destroy()	
+			var brick_position : Vector2 = map.world_to_grid(brick.global_position) 
+			brick.destroy()
+			#Free the case of the brick on the grid
+			map.free_case(brick_position.x, brick_position.y)
