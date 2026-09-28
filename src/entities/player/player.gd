@@ -17,6 +17,8 @@ const SPEED = 5
 var health_points : int = DEFAULT_HEALTH_POINTS
 var facing_direction : Vector2 
 var is_invincible : bool = false
+#Maximum amount of bombs that the player is allowed to put
+@export var max_bombs : int = 1
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
