@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://buesopyg6fcl5" path="res://src/environment/map.tscn" id="6_q2b63"]
 [ext_resource type="Texture2D" uid="uid://mwha17cdgiep" path="res://assets/textures/anime-style-clouds.jpg" id="7_2uitn"]
 [ext_resource type="PackedScene" uid="uid://dlr46inkii76g" path="res://src/entities/enemies/enemy.tscn" id="7_nxx65"]
+[ext_resource type="PackedScene" uid="uid://bf4q8dftpmd8h" path="res://src/ui/hud.tscn" id="9_nlf45"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_q2b63"]
 panorama = ExtResource("7_2uitn")
@@ -68,5 +69,7 @@ shadow_blur = 5.437
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1102345637]
 environment = SubResource("Environment_q2b63")
+
+[node name="Hud" parent="." unique_id=905794376 instance=ExtResource("9_nlf45")]
 
 [connection signal="timeout" from="GameManager/Player1RespawnTimer" to="GameManager" method="_on_player_1_respawn_timer_timeout"]
