@@ -4,7 +4,7 @@ extends Node
 
 const BONUS_SCENE : PackedScene = preload("res://src/entities/bonus/bonus.tscn")
 #Spawn rate of a bonus in percent
-const BONUS_SPAWN_RATE : int = 100
+const BONUS_SPAWN_RATE : int = 25
 
 func _ready() -> void:
 	map.connect("wall_destroyed", _on_wall_destroyed)

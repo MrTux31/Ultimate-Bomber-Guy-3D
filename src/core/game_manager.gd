@@ -4,6 +4,7 @@ extends Node
 @onready var players_container = $"../Players"
 @onready var player1_respawn_timer = $Player1RespawnTimer
 @onready var enemy_manager = $EnemyManager
+@onready var hud = $"../Hud"
 
 const PLAYER_SCENE : PackedScene = preload("res://src/entities/player/player.tscn")
 @onready var spawns = [$"../Players/spawns/spawn1", $"../Players/spawns/spawn2"]
@@ -33,11 +34,16 @@ func create_player(spawn : int) -> void:
 	player_1.spawn(spawn_marker.position, Vector2.RIGHT)
 	#Adding the timer
 	respawn_timers[player_1] = player1_respawn_timer
+	#Init hud
+	_update_hud_health(player_1.health_points)
 	
 func _on_player_lost_hp(player : Player) -> void :
 	if player.is_alive():
 		#Start timer for the respawn of the player
 		respawn_timers[player].start()
+		#Update HUD
+		_update_hud_health(player.health_points)
+
 
 func _on_player_1_respawn_timer_timeout() -> void:
 	player_1.respawn(spawns[SPAWN_INDEX].position, Vector2.RIGHT)
@@ -49,7 +55,11 @@ func _on_all_enemies_dead() -> void:
 	_victory()
 	
 func _game_over() -> void:
-	get_tree().call_deferred("change_scene_to_file","res://src/ui/game_over.tscn")
+	get_tree().call_deferred("change_scene_to_file","res://src/ui/screens/game_over.tscn")
 
 func _victory() -> void:
-	get_tree().call_deferred("change_scene_to_file","res://src/ui/victory.tscn")
+	get_tree().call_deferred("change_scene_to_file","res://src/ui/screens/victory.tscn")
+	
+	
+func _update_hud_health(amount : int) -> void:
+	hud.set_health(amount)
