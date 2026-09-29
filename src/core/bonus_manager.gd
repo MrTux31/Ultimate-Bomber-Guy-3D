@@ -17,9 +17,10 @@ func _on_wall_destroyed(wall : DestructibleWall) -> void:
 
 func spawn_bonus(grid_position: Vector2) -> void:
 	var bonus : Bonus = BONUS_SCENE.instantiate()
-	bonus.bonus_type = Bonus.Type.BOMB_COUNT if randf() < 0.5 else Bonus.Type.BOMB_RANGE
+	var bonus_type : Bonus.Type = Bonus.Type.BOMB_COUNT if randf() < 0.5 else Bonus.Type.BOMB_RANGE
 	bonus.collected.connect(_on_bonus_collected)
 	add_child(bonus)
+	bonus.set_type(bonus_type)
 	bonus.position = map.grid_to_world(int(grid_position.x), int(grid_position.y))
 
 func _on_bonus_collected(player : Player, bonus_type: Bonus.Type, ) -> void:
