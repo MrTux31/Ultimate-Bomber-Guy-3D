@@ -50,7 +50,7 @@ func _on_bomb_exploded(bomb : Bomb) -> void:
 ### Check that the player has not reached their maximum number of simultaneously placed bombs.
 func _is_player_allowed_to_put_bomb(player : Player) -> bool :
 	if active_bombs_for_player.has(player):
-		return active_bombs_for_player[player].size() < player.max_bombs
+		return active_bombs_for_player[player].size() < player.bomb_capacity
 	return true
 
 func _register_bomb_for_player(player : Player , bomb : Bomb) -> void : 

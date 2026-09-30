@@ -10,6 +10,8 @@ signal dead(player : Player)
 signal lost_hp(player : Player)
 #Signal emitted when the player wants to put a bomb
 signal bomb_requested(player : Player)
+signal bomb_capacity_changed(player : Player)
+signal bomb_range_changed(player : Player)
 
 const DEFAULT_HEALTH_POINTS = 3
 const SPEED = 5
@@ -18,7 +20,7 @@ var health_points : int = DEFAULT_HEALTH_POINTS
 var facing_direction : Vector2 
 var is_invincible : bool = false
 #Maximum amount of bombs that the player is allowed to put (can increase with bonuses)
-@export var max_bombs : int = 1
+@export var bomb_capacity : int = 1
 #The range of the player's bombs (can increase with bonuses)
 @export var bomb_range : int = 1
 
@@ -35,14 +37,19 @@ func respawn(from_position : Vector3, from_facing_direction : Vector2) -> void:
 	is_invincible = true
 	invincible_timer.start()
 	respawn_animation.play("respawn_animation")
+
+func add_bomb_capacity(capacity_to_add : int = 1) -> void:
+	bomb_capacity += capacity_to_add
+	emit_signal("bomb_capacity_changed", self)
+
+func add_bomb_range(capacity_to_add : int = 1) -> void:
+	bomb_range += capacity_to_add
+	emit_signal("bomb_range_changed", self)
 	
 func _on_invincible_timer_timeout() -> void:
 	is_invincible = false
 	respawn_animation.stop()
 	
-## Resets the player's health points. Uses the default health value if none is provided.
-func reset_health(new_health : int = DEFAULT_HEALTH_POINTS) -> void:
-	health_points = new_health
 
 ## Deals damage to the player if they are alive. Emits 'lost_hp' and 'dead' signals if necessary.
 func take_damage(amount : int) -> void:
