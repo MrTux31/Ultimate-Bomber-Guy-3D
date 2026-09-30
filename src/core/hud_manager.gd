@@ -22,4 +22,4 @@ func _on_player_bomb_capacity_changed(player : Player) -> void :
 	hud.set_bomb_capacity(player.bomb_capacity)
 	
 func _on_player_bomb_range_changed(player : Player) -> void : 
-	hud.set_bom7(player.bomb_range)
+	hud.set_bomb_range(player.bomb_range)

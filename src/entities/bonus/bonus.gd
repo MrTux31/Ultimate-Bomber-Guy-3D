@@ -2,6 +2,7 @@ class_name Bonus
 extends Node3D
 @onready var mesh_instance : MeshInstance3D = $MeshInstance3D
 @onready var light: OmniLight3D = $OmniLight3D
+@onready var particle: CPUParticles3D = $CPUParticles3D
 enum Type { BOMB_COUNT, BOMB_RANGE }
 
 @export var bonus_type: Type = Type.BOMB_COUNT
@@ -38,9 +39,10 @@ func set_type(from_bonus_type: Type) -> void:
 		bonus_color = Color(1, 1, 0, 1)
 		
 	if from_bonus_type == Type.BOMB_RANGE:
-		bonus_color = Color(1, 0, 0, 1)
+		bonus_color = Color(0.804, 0.002, 0.995, 1.0)
 		
 	mesh_instance.mesh.material.albedo_color = bonus_color
+	particle.mesh.material.albedo_color = bonus_color
 	light.light_color = bonus_color
 	self.bonus_type = from_bonus_type
 		

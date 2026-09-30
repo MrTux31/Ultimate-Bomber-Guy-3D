@@ -119,10 +119,13 @@ func ragdoll() -> void:
 	)
 
 	# Supprimer l'ancien CharacterBody
+	await get_tree().create_timer(10).timeout
+	rigid_body.queue_free()
 	queue_free()
 	
 func kill() -> void:
 	enemy_dead.emit()
+	$Corpse/CPUParticles3D.emitting = true
 	ragdoll()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
