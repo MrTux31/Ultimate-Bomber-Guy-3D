@@ -3,7 +3,7 @@ static var texture_hp = load("res://assets/textures/heart.png")
 
 @onready var heart_container = $MarginContainer/VBoxContainer/HBoxContainer/HeartContainer
 @onready var bomb_capacity = $MarginContainer/VBoxContainer/BombCapacity
-@onready var bomb_range = $MarginContainer/VBoxContainer/BombRange
+@onready var bomb_range_label = $MarginContainer/VBoxContainer/BombRange
 
 
 func set_health(amount: int)-> void:
@@ -25,6 +25,6 @@ func set_bomb_capacity(capacity : int) -> void:
 	await ready
 	bomb_capacity.text = "Bomb Capacity :" + " " + str(capacity)
 	
-func set_bomb_range(range : int) -> void:
+func set_bomb_range(bomb_range : int) -> void:
 	await ready
-	bomb_range.text = "Bomb Range :" + " " + str(range)
+	bomb_range_label.text = "Bomb Range :" + " " + str(bomb_range)
