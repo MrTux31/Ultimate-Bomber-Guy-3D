@@ -13,9 +13,9 @@ func _ready() -> void:
 
 func set_type(from_bonus_type: Type) -> void:
 	if from_bonus_type == Type.BOMB_COUNT:
-		mesh_instance.mesh.material.albedo_color = Color(1,1,0,1)
+		mesh_instance.mesh.material.albedo_color = Color.YELLOW
 	if from_bonus_type == Type.BOMB_RANGE:
-		mesh_instance.mesh.material.albedo_color = Color(1.0, 0.0, 0.0, 1.0)
+		mesh_instance.mesh.material.albedo_color = Color.CYAN
 	self.bonus_type = from_bonus_type
 		
 func _on_body_entered(body: Node3D) -> void:

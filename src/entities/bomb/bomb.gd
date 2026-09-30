@@ -36,12 +36,17 @@ const OFFSET_PROJECTIONS_MESH: float = 0.1
 @onready var projectionsArea: Area3D = $Projections/Area
 @onready var raycasts: Node3D = $Projections/RayCasts
 
-@onready var animationPlayer: AnimationPlayer = $AnimationPlayer
+@onready var kicking_raycast: RayCast3D = $Kicking
+
+@onready var animation_detonate: AnimationPlayer = $Detonate
+@onready var animation_roll: AnimationPlayer = $Roll
 
 signal body_touched(body : Node3D)
 signal exploded(bomb : Bomb)
 
 var rayon: int = 1
+var can_be_kicked: bool = true
+var is_getting_kicked: bool = false
 
 func _ready() -> void:
 	mesh.mesh.material.albedo_color = Color.BLACK
@@ -59,6 +64,8 @@ func _ready() -> void:
 # Permet de placer une bomboe à une position dans un espace véctorielle 3D
 func place_bomb(to_position: Vector3, r: int = 1) -> void:
 	rayon = r
+	can_be_kicked = true
+	
 	visible = true
 	global_position = to_position
 	
@@ -66,12 +73,18 @@ func place_bomb(to_position: Vector3, r: int = 1) -> void:
 	
 	await get_tree().create_timer(TIMER_BEFORE_EXPLODE).timeout
 	
-	explode()
+	explode(true)
 
 # Fait exploser la bombe
-func explode() -> void:
-	animationPlayer.play("Detonate")
-	await animationPlayer.animation_finished
+func explode(delay: bool) -> void:
+	if is_getting_kicked:
+		return
+	
+	can_be_kicked = false
+	
+	animation_detonate.play("Detonate")
+	if delay:
+		await animation_detonate.animation_finished
 	
 	mesh.visible = false
 	
@@ -84,7 +97,7 @@ func explode() -> void:
 	for raycast: RayCast3D in raycasts.get_children():
 		if raycast.is_colliding():
 			var distance_to_collision: int = floor(global_position).distance_to(floor(raycast.get_collision_point()))
-			var direction_to_collision: Vector3 = (raycast.get_collision_point() - global_position).normalized()
+			var direction_to_collision: Vector3 = round_vector3_to_half(raycast.get_collision_point() - global_position).normalized()
 			update_collision(references[direction_to_collision][0], direction_to_collision, distance_to_collision)
 			update_mesh(references[direction_to_collision][1], direction_to_collision, distance_to_collision)
 	
@@ -136,3 +149,35 @@ func enable_collision_explosion(value: bool) -> void:
 # Détecte une collision avec un objet
 func _on_projections_body_body_entered(body: Node3D) -> void:
 	body_touched.emit(body)
+
+# Déplace la bombe sur une direction
+func kick(direction: Vector3) -> void:
+	if not can_be_kicked:
+		return
+	
+	is_getting_kicked = true
+	
+	kicking_raycast.target_position = direction * 999 # Pour être sur de toucher un mur
+	kicking_raycast.force_raycast_update()
+	
+	if kicking_raycast.is_colliding():
+		var point = kicking_raycast.get_collision_point() - Vector3(0.5, 0.0, 0.0)
+		animation_roll.play("RollRight")
+		var tween := create_tween()
+		tween.tween_property(self, "global_position", point, 1.0)
+		await tween.finished
+		is_getting_kicked = false
+		explode(false)
+
+# Arrondit un Vecteur3 à 0.5
+func round_vector3_to_half(v: Vector3) -> Vector3:
+	return Vector3(
+		round(v.x * 2.0) / 2.0,
+		round(v.y * 2.0) / 2.0,
+		round(v.z * 2.0) / 2.0
+	)
+
+# DEBUG
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_kick"):
+		self.kick(Vector3.RIGHT)

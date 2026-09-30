@@ -44,7 +44,7 @@ func generate_pillars() -> void:
 func generate_destructible_wall()->void:
 	for x in range(1, grid_width - 1):
 		for z in range(1, grid_height - 1):
-			if is_free(x,z) and randi_range(0,100) > 50 and not (x <= SIZE_SPAWN_VOID and z <= SIZE_SPAWN_VOID):
+			if is_free(x,z) and randi_range(0,100) > 66 and not (x <= SIZE_SPAWN_VOID and z <= SIZE_SPAWN_VOID):
 				grid[x][z] = false
 				place_breakable_wall(x,z)
 
