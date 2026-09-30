@@ -1,6 +1,6 @@
 extends Camera3D
 const MIN_CAM_DISTANCE : float = 10
-var offset_direction : Vector3 = Vector3(0,5,3)
+var offset_direction : Vector3 = Vector3(0,4,3)
 var zoom_sensitivity : int = 1
 
 var node_to_follow : Node3D
