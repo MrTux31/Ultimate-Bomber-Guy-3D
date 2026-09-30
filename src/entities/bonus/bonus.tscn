@@ -5,6 +5,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_p2gsp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ioh6m"]
+shading_mode = 0
 albedo_color = Color(1, 1, 0, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_p4wxa"]
