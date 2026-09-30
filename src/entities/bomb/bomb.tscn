@@ -184,11 +184,123 @@ tracks/7/keys = {
 "points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BombMesh:rotation:x")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("BombMesh:rotation:y")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("BombMesh:rotation:z")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(6.2831855, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qgikj"]
 _data = {
 &"Detonate": SubResource("Animation_vdnye"),
 &"RESET": SubResource("Animation_ptvng")
+}
+
+[sub_resource type="Animation" id="Animation_qgikj"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BombMesh:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BombMesh:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BombMesh:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-6.265732, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_lqre3"]
+resource_name = "RollRight"
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BombMesh:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BombMesh:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BombMesh:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -6.265732, -0.16666667, 1.0442886, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8xqqd"]
+_data = {
+&"RESET": SubResource("Animation_qgikj"),
+&"RollRight": SubResource("Animation_lqre3")
 }
 
 [sub_resource type="SphereMesh" id="SphereMesh_qgikj"]
@@ -258,10 +370,14 @@ size = Vector3(1, 0.9, 1)
 [node name="Bomb" type="Node3D" unique_id=1387062506]
 script = ExtResource("1_vdnye")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1666837496]
+[node name="Detonate" type="AnimationPlayer" parent="." unique_id=1666837496]
 libraries/ = SubResource("AnimationLibrary_qgikj")
 
+[node name="Roll" type="AnimationPlayer" parent="." unique_id=1426470742]
+libraries/ = SubResource("AnimationLibrary_8xqqd")
+
 [node name="BombMesh" type="MeshInstance3D" parent="." unique_id=724130274]
+transform = Transform3D(0.9998477, -0.017452609, 0, 0.017452609, 0.9998477, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("SphereMesh_qgikj")
 
 [node name="BombMesh2" type="MeshInstance3D" parent="BombMesh" unique_id=1766733955]
@@ -278,6 +394,7 @@ mesh = SubResource("CylinderMesh_lqre3")
 shape = SubResource("SphereShape3D_lqre3")
 
 [node name="Projections" type="Node3D" parent="." unique_id=540563676]
+visible = false
 
 [node name="Area" type="Area3D" parent="Projections" unique_id=1121843192]
 collision_mask = 30
@@ -341,5 +458,9 @@ collision_mask = 8
 [node name="ZAxisNegativeRayCast" type="RayCast3D" parent="Projections/RayCasts" unique_id=1057686078]
 target_position = Vector3(0, 0, -1)
 collision_mask = 8
+
+[node name="Kicking" type="RayCast3D" parent="." unique_id=979661587]
+target_position = Vector3(0, 0, 0)
+collision_mask = 24
 
 [connection signal="body_entered" from="Projections/Area" to="." method="_on_projections_body_body_entered"]
