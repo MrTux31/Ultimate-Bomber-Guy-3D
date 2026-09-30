@@ -74,6 +74,11 @@ shadow_blur = 5.437
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1102345637]
 environment = SubResource("Environment_q2b63")
 
-[node name="Hud" parent="." unique_id=905794376 instance=ExtResource("9_nlf45")]
+[node name="Hud" type="Node" parent="." unique_id=1573131380]
+
+[node name="Player1Hud" parent="Hud" unique_id=905794376 instance=ExtResource("9_nlf45")]
+
+[node name="Player2Hud" parent="Hud" unique_id=1584027318 instance=ExtResource("9_nlf45")]
+visible = false
 
 [connection signal="timeout" from="GameManager/Player1RespawnTimer" to="GameManager" method="_on_player_1_respawn_timer_timeout"]

@@ -1,10 +1,14 @@
+class_name Hud
 extends CanvasLayer
 static var texture_hp = load("res://assets/textures/heart.png")
 
 @onready var heart_container = $MarginContainer/VBoxContainer/HBoxContainer/HeartContainer
 @onready var bomb_capacity = $MarginContainer/VBoxContainer/BombCapacity
 @onready var bomb_range_label = $MarginContainer/VBoxContainer/BombRange
+@onready var name_container = $MarginContainer/VBoxContainer/HBoxContainer/Name
 
+func set_name_text(name : String) -> void:
+	name_container.text = name
 
 func set_health(amount: int)-> void:
 	#Remove previous heart from the container
