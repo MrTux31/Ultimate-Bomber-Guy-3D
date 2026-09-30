@@ -36,10 +36,6 @@ script = ExtResource("3_nxx65")
 enemy_scene = ExtResource("7_nxx65")
 enemy_count = 7
 
-[node name="Player1RespawnTimer" type="Timer" parent="GameManager" unique_id=1520753417]
-wait_time = 0.5
-one_shot = true
-
 [node name="BonusManager" type="Node" parent="GameManager" unique_id=1483570778]
 script = ExtResource("5_2uitn")
 
@@ -78,7 +74,22 @@ environment = SubResource("Environment_q2b63")
 
 [node name="Player1Hud" parent="Hud" unique_id=905794376 instance=ExtResource("9_nlf45")]
 
+[node name="MarginContainer" parent="Hud/Player1Hud" index="0" unique_id=890072383]
+offset_right = 145.0
+offset_bottom = 96.0
+
 [node name="Player2Hud" parent="Hud" unique_id=1584027318 instance=ExtResource("9_nlf45")]
 visible = false
 
-[connection signal="timeout" from="GameManager/Player1RespawnTimer" to="GameManager" method="_on_player_1_respawn_timer_timeout"]
+[node name="MarginContainer" parent="Hud/Player2Hud" index="0" unique_id=890072383]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -145.0
+offset_right = 0.0
+offset_bottom = 96.0
+grow_horizontal = 0
+theme_override_constants/margin_right = 10
+
+[editable path="Hud/Player1Hud"]
+[editable path="Hud/Player2Hud"]

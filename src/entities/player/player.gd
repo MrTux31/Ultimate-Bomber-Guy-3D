@@ -1,8 +1,5 @@
 class_name Player
 extends CharacterBody3D
-#Timer used for the invincibility during respawn
-@onready var invincible_timer : Timer = $InvincibleTimer
-@onready var respawn_animation : AnimationPlayer = $RespawnAnimation
 
 #Signal emitted upon the player's death
 signal dead(player : Player)
@@ -16,13 +13,23 @@ signal bomb_range_changed(player : Player)
 const DEFAULT_HEALTH_POINTS = 3
 const SPEED = 5
 
-var health_points : int = DEFAULT_HEALTH_POINTS
-var facing_direction : Vector2 
-var is_invincible : bool = false
+@export var player_id : int = 1
+@export var health_points : int = DEFAULT_HEALTH_POINTS
+@export var facing_direction : Vector2 
+@export var is_invincible : bool = false
+@export var player_color : Color = Color.RED
+var respawn_animation : Tween 
 #Maximum amount of bombs that the player is allowed to put (can increase with bonuses)
 @export var bomb_capacity : int = 1
 #The range of the player's bombs (can increase with bonuses)
 @export var bomb_range : int = 1
+#Timer used for the invincibility during respawn
+@onready var invincible_timer : Timer = $InvincibleTimer
+@onready var mesh : MeshInstance3D = $MeshInstance3D
+
+func _ready() -> void:
+	mesh.material_override = mesh.material_override.duplicate()
+	mesh.material_override.albedo_color = player_color
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
@@ -36,8 +43,8 @@ func respawn(from_position : Vector3, from_facing_direction : Vector2) -> void:
 	spawn(from_position, from_facing_direction)
 	is_invincible = true
 	invincible_timer.start()
-	respawn_animation.play("respawn_animation")
-
+	_animate_respawn()
+	
 func add_bomb_capacity(capacity_to_add : int = 1) -> void:
 	bomb_capacity += capacity_to_add
 	emit_signal("bomb_capacity_changed", self)
@@ -48,7 +55,9 @@ func add_bomb_range(capacity_to_add : int = 1) -> void:
 	
 func _on_invincible_timer_timeout() -> void:
 	is_invincible = false
-	respawn_animation.stop()
+	#Stop animation
+	if respawn_animation:
+		respawn_animation.kill()
 	
 
 ## Deals damage to the player if they are alive. Emits 'lost_hp' and 'dead' signals if necessary.
@@ -73,7 +82,7 @@ func is_alive() -> bool :
 ## Wait for input events
 func _input(event: InputEvent) -> void:
 	#Requesting a bomb
-	if event.is_action_pressed("request_bomb"):
+	if event.is_action_pressed("request_bomb_%s"%[player_id]):
 		emit_signal("bomb_requested", self)
 
 func _physics_process(delta: float) -> void:
@@ -82,16 +91,16 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		
 	var input_dir : Vector2
-	if(Input.is_action_pressed("move_left")):
+	if(Input.is_action_pressed("move_left_%s"%[player_id])):
 		input_dir = Vector2.LEFT
 
-	elif(Input.is_action_pressed("move_right")):
+	elif(Input.is_action_pressed("move_right_%s"%[player_id])):
 		input_dir = Vector2.RIGHT
 
-	elif(Input.is_action_pressed("move_up")):
+	elif(Input.is_action_pressed("move_up_%s"%[player_id])):
 		input_dir = Vector2.UP
 
-	elif(Input.is_action_pressed("move_down")):
+	elif(Input.is_action_pressed("move_down_%s"%[player_id])):
 		input_dir = Vector2.DOWN
 	
 	var direction :=  Vector3(input_dir.x, 0, input_dir.y).normalized()
@@ -120,6 +129,22 @@ func _hide_player(value : bool) -> void :
 		hide()
 		#Disable collision
 		$CollisionShape3D.set_deferred("disabled", true)
+		#Prevents falling
+		set_physics_process(false)
 	else:
 		show()
 		$CollisionShape3D.set_deferred("disabled", false)
+		set_physics_process(true)
+
+
+### Makes the player color blink to signify that he is invincible
+func _animate_respawn() -> void:
+	#Getting the mesh to modify 
+	var material := mesh.material_override
+	respawn_animation = get_tree().create_tween()
+	respawn_animation.set_loops()
+	respawn_animation.tween_property(material, "albedo_color", Color("#7da7ff"), 0.15)
+	respawn_animation.tween_property(material, "albedo_color", player_color, 0.15)
+	respawn_animation.play()
+	
+	

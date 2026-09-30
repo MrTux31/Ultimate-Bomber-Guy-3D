@@ -15,44 +15,6 @@ size = Vector3(0.5, 0.25, 0.75)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mfjg"]
 albedo_color = Color(0.1770041, 1, 0.9662755, 1)
 
-[sub_resource type="Animation" id="Animation_4m8ck"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:material_override:albedo_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0, 0, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_vt6n5"]
-resource_name = "respawn_animation"
-length = 0.43333334
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:material_override:albedo_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.41),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(0, 0, 1, 1), Color(0.4898336, 0.6540255, 1, 1), Color(0, 0, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_muk8e"]
-_data = {
-&"RESET": SubResource("Animation_4m8ck"),
-&"respawn_animation": SubResource("Animation_vt6n5")
-}
-
 [node name="Player" type="CharacterBody3D" unique_id=1529725240 groups=["Player"]]
 collision_layer = 4
 collision_mask = 24
@@ -75,8 +37,5 @@ surface_material_override/0 = SubResource("StandardMaterial3D_0mfjg")
 [node name="InvincibleTimer" type="Timer" parent="." unique_id=1009557171]
 wait_time = 3.0
 one_shot = true
-
-[node name="RespawnAnimation" type="AnimationPlayer" parent="." unique_id=1908174405]
-libraries/ = SubResource("AnimationLibrary_muk8e")
 
 [connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
