@@ -41,6 +41,8 @@ const OFFSET_PROJECTIONS_MESH: float = 0.1
 @onready var animation_detonate: AnimationPlayer = $Detonate
 @onready var animation_roll: AnimationPlayer = $Roll
 
+@onready var particle_smoke: CPUParticles3D = $Smoke
+
 signal body_touched(body : Node3D)
 signal exploded(bomb : Bomb)
 
@@ -104,6 +106,8 @@ func explode(delay: bool) -> void:
 	for dir in references:
 		references[dir][1].mesh.size -= Vector3(0.01, 0.0, 0.01)
 	
+	particle_smoke.emitting = true
+	await get_tree().create_timer(1).timeout
 	
 	await get_tree().create_timer(TIMER_REMAINING_AFTER_EXPLODED).timeout
 	emit_signal("exploded", self)
@@ -111,7 +115,7 @@ func explode(delay: bool) -> void:
 	for dir in references:
 		reset_collision(references[dir][0])
 		reset_mesh(references[dir][1])
-	
+		
 	queue_free()
 
 # Définit le rayon d'explosion
