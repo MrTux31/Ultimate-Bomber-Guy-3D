@@ -10,6 +10,9 @@ const CELLS_BETWEEN_PLAYER_AND_BOMB : int = 1 #The bomb will be dropped 1 cell a
 #Keeps track of the bombs the player has placed to prevent them from placing too many at once.
 var active_bombs_for_player : Dictionary[Player, Array] = {}
 
+func setup(player: Player):
+	player.bomb_requested.connect(_on_player_bomb_requested)
+
 func _on_player_bomb_requested(player : Player):
 	#Only put the bomb if the limit of bombs put at the same time has not been reached
 	if _is_player_allowed_to_put_bomb(player):
