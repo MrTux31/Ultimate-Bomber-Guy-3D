@@ -5,13 +5,15 @@ extends Node
 @onready var player1_respawn_timer = $Player1RespawnTimer
 @onready var enemy_manager = $EnemyManager
 @onready var hud_manager = $"HudManager"
+@onready var hud_player_1 = $"../Hud/Player1Hud"
+const RESPAWN_TIMER : int = 1
 
 const PLAYER_SCENE : PackedScene = preload("res://src/entities/player/player.tscn")
 @onready var spawns = [$"../Players/spawns/spawn1", $"../Players/spawns/spawn2"]
 
 var player_1 : Player
 var respawn_timers : Dictionary[Player, Timer]
-
+#await get_tree().create_timer(1).timeout
 const SPAWN_INDEX = 0
 
 func _ready() -> void:
@@ -20,7 +22,7 @@ func _ready() -> void:
 func _initialize_game() -> void:
 	create_player(SPAWN_INDEX)
 	enemy_manager.all_enemy_dead.connect(_on_all_enemies_dead)
-	hud_manager.setup(player_1)
+	hud_manager.setup(player_1, hud_player_1)
 	
 func create_player(spawn : int) -> void:
 	player_1 = PLAYER_SCENE.instantiate()
@@ -39,10 +41,7 @@ func _on_player_lost_hp(player : Player) -> void :
 	if player.is_alive():
 		#Start timer for the respawn of the player
 		respawn_timers[player].start()
-		#Update HUD
 		
-
-
 func _on_player_1_respawn_timer_timeout() -> void:
 	player_1.respawn(spawns[SPAWN_INDEX].position, Vector2.RIGHT)
  
