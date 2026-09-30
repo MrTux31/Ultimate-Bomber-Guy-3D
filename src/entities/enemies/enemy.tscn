@@ -44,6 +44,18 @@ albedo_color = Color(0, 0, 0, 1)
 material = SubResource("StandardMaterial3D_eafsf")
 size = Vector3(0.1, 0.1, 0.5)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m71bm"]
+transparency = 1
+cull_mode = 1
+disable_ambient_light = true
+albedo_color = Color(0.60933006, 0.6093301, 0.60933006, 1)
+emission_enabled = true
+emission = Color(0.5609549, 0.5609549, 0.56095487, 1)
+emission_energy_multiplier = 1.63
+
+[sub_resource type="SphereMesh" id="SphereMesh_26lsk"]
+material = SubResource("StandardMaterial3D_m71bm")
+
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=704802309 groups=["Enemy"]]
 collision_layer = 2
 collision_mask = 26
@@ -99,6 +111,19 @@ mesh = SubResource("BoxMesh_3huuf")
 [node name="Sourcil2" type="MeshInstance3D" parent="Corpse/Sourcil" unique_id=1312195004]
 transform = Transform3D(0.70576024, 0.297206, 0.6430949, 0.31393844, 0.682554, -0.65997165, -0.6350945, 0.66767395, 0.3884151, -0.23702449, 0.24381858, -0.4932427)
 mesh = SubResource("BoxMesh_3huuf")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="Corpse" unique_id=1972652708]
+transform = Transform3D(1.3333334, 0, 0, 0, 1.3333334, 0, 0, 0, 1.3333334, 0, -1.1667882, 0)
+emitting = false
+amount = 50
+lifetime = 2.0
+explosiveness = 0.25
+randomness = 0.53
+mesh = SubResource("SphereMesh_26lsk")
+emission_shape = 1
+emission_sphere_radius = 0.5
+gravity = Vector3(0, -1, 0)
+scale_amount_min = 0.5
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1888410431]
 target_position = Vector3(1, 0, 0)
