@@ -10,15 +10,19 @@ func setup(player : Player, hud : Hud) -> void :
 	
 	#Saving the HUD for the player
 	players_hud[player] = hud
-	
+	print(players_hud)
 	#First initialization of the HUD
 	_update_hud(player)
+	
+func show_hud(player : Player) -> void :
+	players_hud[player].visible = true	
 	
 func _update_hud(player: Player) -> void:
 	var hud : Hud = players_hud[player]
 	hud.set_health(player.health_points)
 	hud.set_bomb_capacity(player.bomb_capacity)
 	hud.set_bomb_range(player.bomb_range)
+	hud.set_name_text("Player "+str(player.player_id))
 	
 func _on_player_lost_hp(player : Player) -> void : 
 	var hud : Hud = players_hud[player]
