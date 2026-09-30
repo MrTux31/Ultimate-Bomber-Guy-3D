@@ -25,11 +25,13 @@ var respawn_animation : Tween
 @export var bomb_range : int = 1
 #Timer used for the invincibility during respawn
 @onready var invincible_timer : Timer = $InvincibleTimer
-@onready var mesh : MeshInstance3D = $MeshInstance3D
+@onready var mesh : MeshInstance3D = $Corpse
 
 func _ready() -> void:
-	mesh.material_override = mesh.material_override.duplicate()
-	mesh.material_override.albedo_color = player_color
+	mesh.mesh = mesh.mesh.duplicate()
+	var material = mesh.mesh.surface_get_material(0)
+	material.albedo_color = player_color
+	mesh.mesh.surface_set_material(0, material)
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
