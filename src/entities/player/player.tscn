@@ -4,54 +4,50 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vt6n5"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_muk8e"]
-albedo_color = Color(0, 0, 1, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_wrxq6"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_ketdh"]
-size = Vector3(0.5, 0.25, 0.75)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mfjg"]
-albedo_color = Color(0.1770041, 1, 0.9662755, 1)
-
 [sub_resource type="Animation" id="Animation_4m8ck"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:material_override:albedo_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0, 0, 1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_vt6n5"]
 resource_name = "respawn_animation"
 length = 0.43333334
 loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:material_override:albedo_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.41),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(0, 0, 1, 1), Color(0.4898336, 0.6540255, 1, 1), Color(0, 0, 1, 1)]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_muk8e"]
 _data = {
 &"RESET": SubResource("Animation_4m8ck"),
 &"respawn_animation": SubResource("Animation_vt6n5")
 }
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_muk8e"]
+albedo_color = Color(0.0012664163, 0.10613903, 0.50507706, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4m8ck"]
+material = SubResource("StandardMaterial3D_muk8e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bxar5"]
+albedo_color = Color(0.37254903, 0.9019608, 0.8156863, 1)
+metallic = 0.57
+roughness = 0.0
+emission_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vt6n5"]
+material = SubResource("StandardMaterial3D_bxar5")
+
+[sub_resource type="SphereMesh" id="SphereMesh_muk8e"]
+material = SubResource("StandardMaterial3D_muk8e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4m8ck"]
+albedo_color = Color(0.37093377, 0.06289024, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vt6n5"]
+material = SubResource("StandardMaterial3D_4m8ck")
+top_radius = 0.45
+bottom_radius = 0.4
+height = 0.2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_muk8e"]
+material = SubResource("StandardMaterial3D_4m8ck")
+size = Vector2(0.7, 0.7)
 
 [node name="Player" type="CharacterBody3D" unique_id=1529725240 groups=["Player"]]
 collision_layer = 4
@@ -62,21 +58,51 @@ script = ExtResource("1_4m8ck")
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_vt6n5")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=594319903]
-transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e-08, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_muk8e")
-mesh = SubResource("CapsuleMesh_wrxq6")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=2031257848]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0.3943112, 0.45435333, 0)
-mesh = SubResource("BoxMesh_ketdh")
-surface_material_override/0 = SubResource("StandardMaterial3D_0mfjg")
-
 [node name="InvincibleTimer" type="Timer" parent="." unique_id=1009557171]
 wait_time = 3.0
 one_shot = true
 
 [node name="RespawnAnimation" type="AnimationPlayer" parent="." unique_id=1908174405]
 libraries/ = SubResource("AnimationLibrary_muk8e")
+
+[node name="Corpse" type="MeshInstance3D" parent="." unique_id=1162459005]
+transform = Transform3D(-2.6226834e-08, 0, 0.6, 0, 0.6, 0, -0.6, 0, -2.6226834e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_4m8ck")
+
+[node name="Glass" type="MeshInstance3D" parent="Corpse" unique_id=375626607]
+transform = Transform3D(0.74690896, 0, 0, 0, 0.25981778, 0, 0, 0, 1, 0.25675857, 0.38861322, 9.697676e-05)
+mesh = SubResource("CapsuleMesh_vt6n5")
+
+[node name="Arm1" type="MeshInstance3D" parent="Corpse" unique_id=1928221064]
+transform = Transform3D(0.20602347, 0.21800758, -0.0051947297, 0.097625576, -0.085816346, 0.27037895, 0.19499628, -0.18737185, -0.12987769, 0.12873268, 0, -0.54077715)
+mesh = SubResource("CapsuleMesh_4m8ck")
+
+[node name="Arm2" type="MeshInstance3D" parent="Corpse/Arm1" unique_id=1297944992]
+transform = Transform3D(0.8190418, 0.57357067, -0.013667159, -0.5735709, 0.8191445, 0.004309456, 0.013667164, 0.0043094587, 0.9998972, 0.32160807, 0.94434786, -0.022502106)
+mesh = SubResource("CapsuleMesh_4m8ck")
+
+[node name="Hand" type="MeshInstance3D" parent="Corpse/Arm1" unique_id=603178352]
+transform = Transform3D(0.9921204, 0, 7.450581e-09, 2.9802322e-08, 1.0022216, -8.381903e-09, 6.519258e-09, 9.313226e-10, 1.1909875, 0.9568411, 1.6553049, -0.03944293)
+mesh = SubResource("SphereMesh_muk8e")
+
+[node name="Arm2" type="MeshInstance3D" parent="Corpse" unique_id=479967458]
+transform = Transform3D(0.20602344, 0.21800755, -0.0051947255, 0.10923576, -0.109357536, -0.2571156, -0.18873748, 0.17468134, -0.1544815, 0.12873268, 0, 0.51778823)
+mesh = SubResource("CapsuleMesh_4m8ck")
+
+[node name="Arm2" type="MeshInstance3D" parent="Corpse/Arm2" unique_id=889407458]
+transform = Transform3D(0.8190418, 0.57357067, -0.013667159, -0.5735709, 0.8191445, 0.004309456, 0.013667164, 0.0043094587, 0.9998972, 0.32160807, 0.94434786, -0.022502106)
+mesh = SubResource("CapsuleMesh_4m8ck")
+
+[node name="Hand" type="MeshInstance3D" parent="Corpse/Arm2" unique_id=1265261095]
+transform = Transform3D(0.9921204, 0, 7.450581e-09, 2.9802322e-08, 1.0022216, -8.381903e-09, 6.519258e-09, 9.313226e-10, 1.1909875, 0.9568411, 1.6553049, -0.03944293)
+mesh = SubResource("SphereMesh_muk8e")
+
+[node name="Hat" type="MeshInstance3D" parent="Corpse" unique_id=102351352]
+transform = Transform3D(0.99999976, 0, -7.1054274e-15, 0, 0.99999976, 0, 7.1054274e-15, 0, 0.99999976, 0, 0.97955275, 0)
+mesh = SubResource("CylinderMesh_vt6n5")
+
+[node name="Hat2" type="MeshInstance3D" parent="Corpse/Hat" unique_id=1651965090]
+transform = Transform3D(0.9999999, 0, 7.1054274e-15, 0, 0.9999999, 0, -7.1054274e-15, 0, 0.9999999, 0.25486118, -0.0912444, 1.11403295e-08)
+mesh = SubResource("PlaneMesh_muk8e")
 
 [connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
