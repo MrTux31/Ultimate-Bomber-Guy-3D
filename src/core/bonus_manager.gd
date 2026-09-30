@@ -26,6 +26,6 @@ func spawn_bonus(grid_position: Vector2) -> void:
 func _on_bonus_collected(player : Player, bonus_type: Bonus.Type, ) -> void:
 	#The player get one extra bomb
 	if bonus_type == Bonus.Type.BOMB_COUNT:
-		player.max_bombs += 1
+		player.add_bomb_capacity()
 	if bonus_type == Bonus.Type.BOMB_RANGE:
-		player.bomb_range += 1
+		player.add_bomb_range()

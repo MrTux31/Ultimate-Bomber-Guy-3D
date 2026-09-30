@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://5e73x6uiewgj" path="res://src/core/camera_follow.gd" id="2_ukt3u"]
 [ext_resource type="Script" uid="uid://cb37nvg3v2qsb" path="res://src/core/enemy_manager.gd" id="3_nxx65"]
 [ext_resource type="Script" uid="uid://di0wekjccl85k" path="res://src/core/bonus_manager.gd" id="5_2uitn"]
+[ext_resource type="Script" uid="uid://dwj2lwuoco64k" path="res://src/core/hud_manager.gd" id="6_2in8s"]
 [ext_resource type="PackedScene" uid="uid://buesopyg6fcl5" path="res://src/environment/map.tscn" id="6_q2b63"]
 [ext_resource type="Texture2D" uid="uid://mwha17cdgiep" path="res://assets/textures/anime-style-clouds.jpg" id="7_2uitn"]
 [ext_resource type="PackedScene" uid="uid://dlr46inkii76g" path="res://src/entities/enemies/enemy.tscn" id="7_nxx65"]
@@ -41,6 +42,9 @@ one_shot = true
 
 [node name="BonusManager" type="Node" parent="GameManager" unique_id=1483570778]
 script = ExtResource("5_2uitn")
+
+[node name="HudManager" type="Node" parent="GameManager" unique_id=537108156]
+script = ExtResource("6_2in8s")
 
 [node name="Players" type="Node" parent="." unique_id=1810958049]
 

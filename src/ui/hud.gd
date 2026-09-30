@@ -7,9 +7,6 @@ static var texture_hp = load("res://assets/textures/heart.png")
 
 
 func set_health(amount: int)-> void:
-	if not is_node_ready(): #TO DO : Trouver solution alternative
-		await ready
-
 	#Remove previous heart from the container
 	for child in heart_container.get_children():
 		child.queue_free()
@@ -22,9 +19,7 @@ func set_health(amount: int)-> void:
 		
 		
 func set_bomb_capacity(capacity : int) -> void:
-	await ready
-	bomb_capacity.text = "Bomb Capacity :" + " " + str(capacity)
+	bomb_capacity.text = "Bomb Capacity :" + " x" + str(capacity)
 	
 func set_bomb_range(bomb_range : int) -> void:
-	await ready
-	bomb_range_label.text = "Bomb Range :" + " " + str(bomb_range)
+	bomb_range_label.text = "Bomb Range :" + " x" + str(bomb_range)
