@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://nfe6n3s1glnp"]
 
 [ext_resource type="Script" uid="uid://dkrlrt44ia3oi" path="res://src/entities/player/player.gd" id="1_4m8ck"]
-[ext_resource type="AudioStream" uid="uid://bdh5kpmhfhkld" path="res://assets/audio/effects/damage.wav" id="2_vt6n5"]
+[ext_resource type="AudioStream" uid="uid://c7d884uc7acqy" path="res://assets/audio/effects/damage.wav" id="2_vt6n5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vt6n5"]
 

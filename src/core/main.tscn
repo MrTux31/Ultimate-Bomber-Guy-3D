@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://mwha17cdgiep" path="res://assets/textures/anime-style-clouds.jpg" id="7_2uitn"]
 [ext_resource type="PackedScene" uid="uid://dlr46inkii76g" path="res://src/entities/enemies/enemy.tscn" id="7_nxx65"]
 [ext_resource type="PackedScene" uid="uid://bf4q8dftpmd8h" path="res://src/ui/hud.tscn" id="9_nlf45"]
+[ext_resource type="AudioStream" uid="uid://bgscgwhknr08n" path="res://assets/audio/effects/main_music.wav" id="11_7o0du"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_q2b63"]
 panorama = ExtResource("7_2uitn")
@@ -90,6 +91,11 @@ offset_right = 0.0
 offset_bottom = 96.0
 grow_horizontal = 0
 theme_override_constants/margin_right = 10
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1808592088]
+stream = ExtResource("11_7o0du")
+volume_db = -7.961
+autoplay = true
 
 [editable path="Hud/Player1Hud"]
 [editable path="Hud/Player2Hud"]

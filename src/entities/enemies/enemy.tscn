@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dlr46inkii76g"]
 
 [ext_resource type="Script" uid="uid://ktri51ne4nru" path="res://src/entities/enemies/enemy.gd" id="1_x525q"]
+[ext_resource type="AudioStream" uid="uid://bbpdobrhre7ce" path="res://assets/audio/effects/scream.wav" id="2_bxar5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n2yfl"]
 radius = 0.45
@@ -124,6 +125,9 @@ emission_shape = 1
 emission_sphere_radius = 0.5
 gravity = Vector3(0, -1, 0)
 scale_amount_min = 0.5
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Corpse" unique_id=1669506962]
+stream = ExtResource("2_bxar5")
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1888410431]
 target_position = Vector3(1, 0, 0)
