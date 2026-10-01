@@ -40,7 +40,7 @@ const OFFSET_PROJECTIONS_MESH: float = 0.1
 
 @onready var animation_detonate: AnimationPlayer = $Detonate
 @onready var animation_roll: AnimationPlayer = $Roll
-
+@onready var explosion_sound: AudioStreamPlayer3D = $ExplosionSound
 @onready var particle_smoke: CPUParticles3D = $Smoke
 
 signal body_touched(body : Node3D)
@@ -87,7 +87,8 @@ func explode(delay: bool) -> void:
 	animation_detonate.play("Detonate")
 	if delay:
 		await animation_detonate.animation_finished
-	
+	explosion_sound.play()
+
 	mesh.visible = false
 	
 	enable_collision_explosion(true)

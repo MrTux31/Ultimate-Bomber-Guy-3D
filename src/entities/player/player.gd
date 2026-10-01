@@ -29,6 +29,7 @@ var respawn_animation : Tween
 #Timer used for the invincibility during respawn
 @onready var invincible_timer : Timer = $InvincibleTimer
 @onready var mesh : MeshInstance3D = $Corpse
+@onready var damage_sound : AudioStreamPlayer3D = $DamageSound
 
 #The element in the kick area of the player
 var kick_target : Node3D
@@ -68,12 +69,11 @@ func _on_invincible_timer_timeout() -> void:
 	if respawn_animation:
 		respawn_animation.kill()
 		
-	
-
 ## Deals damage to the player if they are alive. Emits 'lost_hp' and 'dead' signals if necessary.
 func take_damage(amount : int) -> void:
 	if !is_alive() or is_invincible:
 		return
+	damage_sound.play()
 	_hide_player(true)
 	health_points -= amount
 	emit_signal("lost_hp",self)

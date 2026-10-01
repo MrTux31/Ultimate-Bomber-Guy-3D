@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://nfe6n3s1glnp"]
 
 [ext_resource type="Script" uid="uid://dkrlrt44ia3oi" path="res://src/entities/player/player.gd" id="1_4m8ck"]
+[ext_resource type="AudioStream" uid="uid://bdh5kpmhfhkld" path="res://assets/audio/effects/damage.wav" id="2_vt6n5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vt6n5"]
 
@@ -97,6 +98,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45898622)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RangeKick" unique_id=1349272145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0036621094, 0, 0.17919922)
 shape = SubResource("BoxShape3D_4m8ck")
+
+[node name="DamageSound" type="AudioStreamPlayer3D" parent="." unique_id=9992686]
+stream = ExtResource("2_vt6n5")
+volume_db = 2.353
 
 [connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]
 [connection signal="body_entered" from="RangeKick" to="." method="_on_range_kick_body_entered"]

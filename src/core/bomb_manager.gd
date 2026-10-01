@@ -56,6 +56,7 @@ func _on_bomb_body_touched(body : Node3D) -> void:
 		var player = body as Player
 		if player:
 			player.take_damage(BOMB_DAMAGE)
+	
 	if body and body.is_in_group("Enemy"):
 		body.kill()
 		

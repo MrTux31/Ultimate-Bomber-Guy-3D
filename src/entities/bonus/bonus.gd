@@ -3,6 +3,8 @@ extends Node3D
 @onready var mesh_instance : MeshInstance3D = $MeshInstance3D
 @onready var light: OmniLight3D = $OmniLight3D
 @onready var particle: CPUParticles3D = $CPUParticles3D
+@onready var bonus_collected : AudioStreamPlayer3D = $BonusCollectedSound
+
 enum Type { BOMB_COUNT, BOMB_RANGE }
 
 @export var bonus_type: Type = Type.BOMB_COUNT
@@ -50,4 +52,17 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player") : 
 		var player : Player = body as Player
 		emit_signal("collected", player,  bonus_type)
+		_hide_bonus(true)
+		bonus_collected.play()
+		await bonus_collected.finished
 		queue_free()
+
+
+func _hide_bonus(value : bool) -> void :
+	if value:
+		hide()
+		#Disable collision
+		$CollisionShape3D.set_deferred("disabled", true)	
+	else:
+		show()
+		$CollisionShape3D.set_deferred("disabled", false)
