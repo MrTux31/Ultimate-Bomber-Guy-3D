@@ -41,12 +41,19 @@ func generate_pillars() -> void:
 				grid[x][z] = false
 				place_wall(x, z)
 				
-func generate_destructible_wall()->void:
+func is_in_spawn_zone(x: int, z: int) -> bool:
+	if x <= SIZE_SPAWN_VOID and z <= SIZE_SPAWN_VOID:
+		return true
+	if x >= grid_width - 1 - SIZE_SPAWN_VOID and z >= grid_height - 1 - SIZE_SPAWN_VOID:
+		return true
+	return false
+
+func generate_destructible_wall() -> void:
 	for x in range(1, grid_width - 1):
 		for z in range(1, grid_height - 1):
-			if is_free(x,z) and randi_range(0,100) > 66 and not (x <= SIZE_SPAWN_VOID and z <= SIZE_SPAWN_VOID):
+			if is_free(x, z) and not is_in_spawn_zone(x, z) and randi_range(0, 100) > 66:
 				grid[x][z] = false
-				place_breakable_wall(x,z)
+				place_breakable_wall(x, z)
 
 func place_breakable_wall(x: int, z: int) -> void:
 	var wall := WALL_BREAKABLE.instantiate()
