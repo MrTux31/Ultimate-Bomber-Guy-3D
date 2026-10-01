@@ -10,12 +10,17 @@ func setup(player : Player, hud : Hud) -> void :
 	
 	#Saving the HUD for the player
 	players_hud[player] = hud
-	print(players_hud)
 	#First initialization of the HUD
 	_update_hud(player)
-	
+	show_hud(player)
+
+##Set the player's hud visible
 func show_hud(player : Player) -> void :
 	players_hud[player].visible = true	
+
+##Hide the player's hud
+func hide_hud(player : Player) -> void :
+	players_hud[player].visible = false	
 	
 func _update_hud(player: Player) -> void:
 	var hud : Hud = players_hud[player]
