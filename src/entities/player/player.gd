@@ -27,6 +27,9 @@ var respawn_animation : Tween
 @onready var invincible_timer : Timer = $InvincibleTimer
 @onready var mesh : MeshInstance3D = $Corpse
 
+var can_kick : bool = false
+var bomb_to_kick : Bomb
+
 func _ready() -> void:
 	mesh.mesh = mesh.mesh.duplicate()
 	var material = mesh.mesh.surface_get_material(0)
@@ -60,6 +63,7 @@ func _on_invincible_timer_timeout() -> void:
 	#Stop animation
 	if respawn_animation:
 		respawn_animation.kill()
+		
 	
 
 ## Deals damage to the player if they are alive. Emits 'lost_hp' and 'dead' signals if necessary.
@@ -86,6 +90,10 @@ func _input(event: InputEvent) -> void:
 	#Requesting a bomb
 	if event.is_action_pressed("request_bomb_%s"%[player_id]):
 		emit_signal("bomb_requested", self)
+	if event.is_action_pressed("player_kick_bomb_%s"%[player_id]):
+		if bomb_to_kick:
+			bomb_to_kick.kick(Vector3(facing_direction.x, 0, facing_direction.y))
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -148,5 +156,14 @@ func _animate_respawn() -> void:
 	respawn_animation.tween_property(material, "albedo_color", Color("#7da7ff"), 0.15)
 	respawn_animation.tween_property(material, "albedo_color", player_color, 0.15)
 	respawn_animation.play()
+
 	
+func _on_range_kick_body_entered(body: Node3D) -> void:
+	if body.get_parent().is_in_group("Bomb") :
+		var body_bomb = body.get_parent() as Bomb
+		if body_bomb:
+			bomb_to_kick = body_bomb
 	
+func _on_range_kick_body_exited(body: Node3D) -> void:
+	if body.get_parent().is_in_group("Bomb") :
+		bomb_to_kick = null

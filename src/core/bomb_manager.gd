@@ -25,6 +25,10 @@ func _on_player_bomb_requested(player : Player):
 			bomb.place_bomb(map.grid_to_world(int(bomb_coords_on_grid.x),int(bomb_coords_on_grid.y)), player.bomb_range)
 			#Keep in memory the player who put the bomb
 			_register_bomb_for_player(player, bomb)
+	
+
+	
+	
 			
 func _on_bomb_body_touched(body : Node3D) -> void:
 	if body.is_in_group("Player"):

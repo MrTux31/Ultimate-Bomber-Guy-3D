@@ -383,7 +383,7 @@ material = SubResource("StandardMaterial3D_m71bm")
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.30508476, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[node name="Bomb" type="Node3D" unique_id=1387062506]
+[node name="Bomb" type="Node3D" unique_id=1387062506 groups=["Bomb"]]
 script = ExtResource("1_vdnye")
 
 [node name="Detonate" type="AnimationPlayer" parent="." unique_id=1666837496]
