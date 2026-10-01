@@ -4,7 +4,7 @@ extends Node
 const RESPAWN_TIMER : int = 1
 const PLAYER_SCENE : PackedScene = preload("res://src/entities/player/player.tscn")
 const PLAYER_1_COLOR : Color = Color.BLUE
-const PLAYER_2_COLOR : Color = Color.CORAL
+const PLAYER_2_COLOR : Color = Color.DEEP_PINK
 
 @onready var player_1_spawn : Marker3D = $"../Players/spawns/spawn1"
 @onready var player_2_spawn : Marker3D = $"../Players/spawns/spawn2"

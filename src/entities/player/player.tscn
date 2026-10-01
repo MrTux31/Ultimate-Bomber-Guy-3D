@@ -48,7 +48,7 @@ shape = SubResource("CapsuleShape3D_vt6n5")
 wait_time = 3.0
 one_shot = true
 
-[node name="Corpse" type="MeshInstance3D" parent="." unique_id=1162459005]
+[node name="Corpse" type="MeshInstance3D" parent="." unique_id=1162459005 groups=["skin"]]
 transform = Transform3D(-2.6226834e-08, 0, 0.6, 0, 0.6, 0, -0.6, 0, -2.6226834e-08, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_4m8ck")
 
@@ -56,27 +56,27 @@ mesh = SubResource("CapsuleMesh_4m8ck")
 transform = Transform3D(0.74690896, 0, 0, 0, 0.25981778, 0, 0, 0, 1, 0.25675857, 0.38861322, 9.697676e-05)
 mesh = SubResource("CapsuleMesh_vt6n5")
 
-[node name="Arm1" type="MeshInstance3D" parent="Corpse" unique_id=1928221064]
+[node name="Arm1" type="MeshInstance3D" parent="Corpse" unique_id=1928221064 groups=["skin"]]
 transform = Transform3D(0.20602347, 0.21800758, -0.0051947297, 0.097625576, -0.085816346, 0.27037895, 0.19499628, -0.18737185, -0.12987769, 0.12873268, 0, -0.54077715)
 mesh = SubResource("CapsuleMesh_4m8ck")
 
-[node name="Arm2" type="MeshInstance3D" parent="Corpse/Arm1" unique_id=1297944992]
+[node name="Arm2" type="MeshInstance3D" parent="Corpse/Arm1" unique_id=1297944992 groups=["skin"]]
 transform = Transform3D(0.8190418, 0.57357067, -0.013667159, -0.5735709, 0.8191445, 0.004309456, 0.013667164, 0.0043094587, 0.9998972, 0.32160807, 0.94434786, -0.022502106)
 mesh = SubResource("CapsuleMesh_4m8ck")
 
-[node name="Hand" type="MeshInstance3D" parent="Corpse/Arm1" unique_id=603178352]
+[node name="Hand" type="MeshInstance3D" parent="Corpse/Arm1" unique_id=603178352 groups=["skin"]]
 transform = Transform3D(0.9921204, 0, 7.450581e-09, 2.9802322e-08, 1.0022216, -8.381903e-09, 6.519258e-09, 9.313226e-10, 1.1909875, 0.9568411, 1.6553049, -0.03944293)
 mesh = SubResource("SphereMesh_muk8e")
 
-[node name="Arm2" type="MeshInstance3D" parent="Corpse" unique_id=479967458]
+[node name="Arm2" type="MeshInstance3D" parent="Corpse" unique_id=479967458 groups=["skin"]]
 transform = Transform3D(0.20602344, 0.21800755, -0.0051947255, 0.10923576, -0.109357536, -0.2571156, -0.18873748, 0.17468134, -0.1544815, 0.12873268, 0, 0.51778823)
 mesh = SubResource("CapsuleMesh_4m8ck")
 
-[node name="Arm2" type="MeshInstance3D" parent="Corpse/Arm2" unique_id=889407458]
+[node name="Arm2" type="MeshInstance3D" parent="Corpse/Arm2" unique_id=889407458 groups=["skin"]]
 transform = Transform3D(0.8190418, 0.57357067, -0.013667159, -0.5735709, 0.8191445, 0.004309456, 0.013667164, 0.0043094587, 0.9998972, 0.32160807, 0.94434786, -0.022502106)
 mesh = SubResource("CapsuleMesh_4m8ck")
 
-[node name="Hand" type="MeshInstance3D" parent="Corpse/Arm2" unique_id=1265261095]
+[node name="Hand" type="MeshInstance3D" parent="Corpse/Arm2" unique_id=1265261095 groups=["skin"]]
 transform = Transform3D(0.9921204, 0, 7.450581e-09, 2.9802322e-08, 1.0022216, -8.381903e-09, 6.519258e-09, 9.313226e-10, 1.1909875, 0.9568411, 1.6553049, -0.03944293)
 mesh = SubResource("SphereMesh_muk8e")
 
