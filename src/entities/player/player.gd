@@ -18,6 +18,8 @@ const SPEED = 5
 @export var facing_direction : Vector2 
 @export var is_invincible : bool = false
 @export var player_color : Color = Color.RED
+var player_material: Material
+
 var respawn_animation : Tween 
 #Maximum amount of bombs that the player is allowed to put (can increase with bonuses)
 @export var bomb_capacity : int = 1
@@ -31,10 +33,10 @@ var can_kick : bool = false
 var bomb_to_kick : Bomb
 
 func _ready() -> void:
-	mesh.mesh = mesh.mesh.duplicate()
-	var material = mesh.mesh.surface_get_material(0)
-	material.albedo_color = player_color
-	mesh.mesh.surface_set_material(0, material)
+	player_material = StandardMaterial3D.new()
+	player_material.albedo_color = player_color
+	
+	_apply_material(self)
 
 ## Spawns the player at a given position and facing a specific rotation in degrees.
 ## Uses current rotation by default.
@@ -149,14 +151,30 @@ func _hide_player(value : bool) -> void :
 
 ### Makes the player color blink to signify that he is invincible
 func _animate_respawn() -> void:
-	#Getting the mesh to modify 
-	var material := mesh.material_override
-	respawn_animation = get_tree().create_tween()
+	respawn_animation = create_tween()
 	respawn_animation.set_loops()
-	respawn_animation.tween_property(material, "albedo_color", Color("#7da7ff"), 0.15)
-	respawn_animation.tween_property(material, "albedo_color", player_color, 0.15)
-	respawn_animation.play()
+	respawn_animation.tween_property(
+		player_material,
+		"albedo_color",
+		Color("#7da7ff"),
+		0.15
+	)
+	respawn_animation.tween_property(
+		player_material,
+		"albedo_color",
+		player_color,
+		0.15
+	)
+	
+func _apply_material(node: Node) -> void:
+	if node is MeshInstance3D and node.is_in_group("skin"):
+		node.mesh = node.mesh.duplicate()
 
+		for i in range(node.mesh.get_surface_count()):
+			node.mesh.surface_set_material(i, player_material)
+
+	for child in node.get_children():
+		_apply_material(child)
 	
 func _on_range_kick_body_entered(body: Node3D) -> void:
 	if body.get_parent().is_in_group("Bomb") :
