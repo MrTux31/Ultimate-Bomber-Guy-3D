@@ -12,6 +12,8 @@ var active_bombs_for_player : Dictionary[Player, Array] = {}
 
 func setup(player: Player):
 	player.bomb_requested.connect(_on_player_bomb_requested)
+	player.request_kick.connect(_on_player_kick_requested)
+
 
 func _on_player_bomb_requested(player : Player):
 	#Only put the bomb if the limit of bombs put at the same time has not been reached
@@ -26,10 +28,29 @@ func _on_player_bomb_requested(player : Player):
 			#Keep in memory the player who put the bomb
 			_register_bomb_for_player(player, bomb)
 	
+func _on_player_kick_requested(player: Player) -> void:
+	if not player.kick_target:
+		return
+	
+	var bomb = player.kick_target.get_parent() as Bomb
+	if not bomb:
+		return
+	
+	var kick_direction := Vector3(player.facing_direction.x, 0, player.facing_direction.y)	
+	bomb.kick(kick_direction)
 
+
+### Creates a bomb and connect it's signals
+func create_bomb() -> Bomb:
+	#Add bomb in container
+	var bomb : Bomb  = BOMB_SCENE.instantiate()
+	add_child(bomb)
+	bomb.body_touched.connect(_on_bomb_body_touched)
+	bomb.exploded.connect(_on_bomb_exploded)
+	return bomb
 	
 	
-			
+### Called when a bomb touches a body
 func _on_bomb_body_touched(body : Node3D) -> void:
 	if body.is_in_group("Player"):
 		var player = body as Player
@@ -45,7 +66,7 @@ func _on_bomb_body_touched(body : Node3D) -> void:
 			brick.destroy()
 			#Free the case of the brick on the grid
 			map.free_case(brick_position.x, brick_position.y)
-			
+		
 ## Called when a bomb has exploded, removing it from the memory so the player can put an other one
 func _on_bomb_exploded(bomb : Bomb) -> void:
 	for player in active_bombs_for_player:
@@ -65,10 +86,3 @@ func _register_bomb_for_player(player : Player , bomb : Bomb) -> void :
 		active_bombs_for_player[player] = []
 	active_bombs_for_player[player].append(bomb)
 			
-func create_bomb() -> Bomb:
-	#Add bomb in container
-	var bomb : Bomb  = BOMB_SCENE.instantiate()
-	add_child(bomb)
-	bomb.body_touched.connect(_on_bomb_body_touched)
-	bomb.exploded.connect(_on_bomb_exploded)
-	return bomb

@@ -9,6 +9,7 @@ signal lost_hp(player : Player)
 signal bomb_requested(player : Player)
 signal bomb_capacity_changed(player : Player)
 signal bomb_range_changed(player : Player)
+signal request_kick(player : Player)
 
 const DEFAULT_HEALTH_POINTS = 3
 const SPEED = 5
@@ -29,8 +30,9 @@ var respawn_animation : Tween
 @onready var invincible_timer : Timer = $InvincibleTimer
 @onready var mesh : MeshInstance3D = $Corpse
 
-var can_kick : bool = false
-var bomb_to_kick : Bomb
+#The element in the kick area of the player
+var kick_target : Node3D
+
 
 func _ready() -> void:
 	player_material = StandardMaterial3D.new()
@@ -93,8 +95,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("request_bomb_%s"%[player_id]):
 		emit_signal("bomb_requested", self)
 	if event.is_action_pressed("player_kick_bomb_%s"%[player_id]):
-		if bomb_to_kick:
-			bomb_to_kick.kick(Vector3(facing_direction.x, 0, facing_direction.y))
+		emit_signal("request_kick", self)
 
 
 func _physics_process(delta: float) -> void:
@@ -175,13 +176,12 @@ func _apply_material(node: Node) -> void:
 
 	for child in node.get_children():
 		_apply_material(child)
-	
+
+### Called when a body enters in the players's kick area3D	
 func _on_range_kick_body_entered(body: Node3D) -> void:
-	if body.get_parent().is_in_group("Bomb") :
-		var body_bomb = body.get_parent() as Bomb
-		if body_bomb:
-			bomb_to_kick = body_bomb
-	
+	kick_target = body
+
+### Called when a body leaves the player's kick area3D
 func _on_range_kick_body_exited(body: Node3D) -> void:
-	if body.get_parent().is_in_group("Bomb") :
-		bomb_to_kick = null
+	if body == kick_target:
+		kick_target = null
