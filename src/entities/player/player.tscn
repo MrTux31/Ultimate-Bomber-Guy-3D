@@ -49,7 +49,7 @@ transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_vt6n5")
 
 [node name="InvincibleTimer" type="Timer" parent="." unique_id=1009557171]
-wait_time = 3.0
+wait_time = 2.0
 one_shot = true
 
 [node name="Corpse" type="MeshInstance3D" parent="." unique_id=1162459005 groups=["skin"]]

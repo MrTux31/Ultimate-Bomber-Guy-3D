@@ -68,6 +68,8 @@ func _on_invincible_timer_timeout() -> void:
 	#Stop animation
 	if respawn_animation:
 		respawn_animation.kill()
+	#Reset to the default color
+	player_material.albedo_color = player_color
 		
 ## Deals damage to the player if they are alive. Emits 'lost_hp' and 'dead' signals if necessary.
 func take_damage(amount : int) -> void:
