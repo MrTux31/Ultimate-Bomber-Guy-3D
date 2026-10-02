@@ -5,9 +5,12 @@
 [ext_resource type="Script" uid="uid://5e73x6uiewgj" path="res://src/core/camera_follow.gd" id="2_ukt3u"]
 [ext_resource type="Script" uid="uid://cb37nvg3v2qsb" path="res://src/core/enemy_manager.gd" id="3_nxx65"]
 [ext_resource type="Script" uid="uid://di0wekjccl85k" path="res://src/core/bonus_manager.gd" id="5_2uitn"]
+[ext_resource type="Script" uid="uid://dwj2lwuoco64k" path="res://src/core/hud_manager.gd" id="6_2in8s"]
 [ext_resource type="PackedScene" uid="uid://buesopyg6fcl5" path="res://src/environment/map.tscn" id="6_q2b63"]
 [ext_resource type="Texture2D" uid="uid://mwha17cdgiep" path="res://assets/textures/anime-style-clouds.jpg" id="7_2uitn"]
 [ext_resource type="PackedScene" uid="uid://dlr46inkii76g" path="res://src/entities/enemies/enemy.tscn" id="7_nxx65"]
+[ext_resource type="PackedScene" uid="uid://bf4q8dftpmd8h" path="res://src/ui/hud.tscn" id="9_nlf45"]
+[ext_resource type="AudioStream" uid="uid://d060h1j82bbjy" path="res://assets/audio/music/main_music.wav" id="11_7o0du"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_q2b63"]
 panorama = ExtResource("7_2uitn")
@@ -34,12 +37,11 @@ script = ExtResource("3_nxx65")
 enemy_scene = ExtResource("7_nxx65")
 enemy_count = 7
 
-[node name="Player1RespawnTimer" type="Timer" parent="GameManager" unique_id=1520753417]
-wait_time = 0.5
-one_shot = true
-
 [node name="BonusManager" type="Node" parent="GameManager" unique_id=1483570778]
 script = ExtResource("5_2uitn")
+
+[node name="HudManager" type="Node" parent="GameManager" unique_id=537108156]
+script = ExtResource("6_2in8s")
 
 [node name="Players" type="Node" parent="." unique_id=1810958049]
 
@@ -69,4 +71,31 @@ shadow_blur = 5.437
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1102345637]
 environment = SubResource("Environment_q2b63")
 
-[connection signal="timeout" from="GameManager/Player1RespawnTimer" to="GameManager" method="_on_player_1_respawn_timer_timeout"]
+[node name="Hud" type="Node" parent="." unique_id=1573131380]
+
+[node name="Player1Hud" parent="Hud" unique_id=905794376 instance=ExtResource("9_nlf45")]
+
+[node name="MarginContainer" parent="Hud/Player1Hud" index="0" unique_id=890072383]
+offset_right = 145.0
+offset_bottom = 96.0
+
+[node name="Player2Hud" parent="Hud" unique_id=1584027318 instance=ExtResource("9_nlf45")]
+visible = false
+
+[node name="MarginContainer" parent="Hud/Player2Hud" index="0" unique_id=890072383]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -145.0
+offset_right = 0.0
+offset_bottom = 96.0
+grow_horizontal = 0
+theme_override_constants/margin_right = 10
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1808592088]
+stream = ExtResource("11_7o0du")
+volume_db = -7.961
+autoplay = true
+
+[editable path="Hud/Player1Hud"]
+[editable path="Hud/Player2Hud"]

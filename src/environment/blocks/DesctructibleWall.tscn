@@ -13,7 +13,7 @@ material = SubResource("StandardMaterial3D_iw1iw")
 [sub_resource type="BoxShape3D" id="BoxShape3D_s3ppr"]
 
 [node name="DestructibleWall" type="StaticBody3D" unique_id=1807499272 groups=["DestructibleWall"]]
-collision_layer = 8
+collision_layer = 16
 script = ExtResource("1_qcbsw")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=441970082]

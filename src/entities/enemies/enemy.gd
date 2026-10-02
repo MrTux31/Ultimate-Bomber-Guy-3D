@@ -12,6 +12,7 @@ var vivant := true
 var distance_parcourue := 0.0
 var rotation_velocity := Vector3.ZERO
 var rigid_body 
+var temps_stop := 0.0
 
 signal body_touched(body : Node3D)
 
@@ -29,30 +30,32 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	if vivant:
-		if Input.is_key_pressed(KEY_X):
-			kill()
-			return
+		if temps_stop > 0:
+			temps_stop -= delta
+			velocity.x = 0
+			velocity.z = 0
+		else:
+			# Distance parcourue pendant cette frame
+			distance_parcourue += SPEED * delta
 
-		# Distance parcourue pendant cette frame
-		distance_parcourue += SPEED * delta
+			# Une case parcourue
+			if distance_parcourue >= CELL_SIZE:
+				distance_parcourue -= CELL_SIZE
+				choisir_direction()
 
-		# Une case parcourue
-		if distance_parcourue >= CELL_SIZE:
-			distance_parcourue -= CELL_SIZE
-			choisir_direction()
+			# Déplacement
+			velocity.x = direction.x * SPEED
+			velocity.z = direction.z * SPEED
 
-		# Déplacement
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-
-	move_and_slide()
+		move_and_slide()
 	
 func choisir_direction() -> void:
 	var directions := [
 		Vector3.LEFT,
 		Vector3.RIGHT,
 		Vector3.FORWARD,
-		Vector3.BACK
+		Vector3.BACK,
+		Vector3.ZERO
 	]
 
 	var directions_disponibles := []
@@ -61,6 +64,10 @@ func choisir_direction() -> void:
 	var z := roundi(global_position.z)
 
 	for dir in directions:
+		if dir == Vector3.ZERO:
+			directions_disponibles.append(dir)
+			continue
+			
 		var next_x := x + roundi(dir.x)
 		var next_z := z + roundi(dir.z)
 
@@ -73,6 +80,13 @@ func choisir_direction() -> void:
 
 	# Choisir une direction libre au hasard
 	direction = directions_disponibles.pick_random()
+	
+	if direction == Vector3.ZERO:
+		# L'ennemi s'arrête
+		temps_stop = randf_range(0.5, 1)
+		velocity.x = 0
+		velocity.z = 0
+		return
 
 	# Orienter l'ennemi dans cette direction
 	if direction == Vector3.LEFT:
@@ -117,12 +131,17 @@ func ragdoll() -> void:
 		randf_range(-ROTATION_FORCE, ROTATION_FORCE),
 		randf_range(-ROTATION_FORCE, ROTATION_FORCE)
 	)
+	# Supprimer le ragdoll après 10 secondes
+	get_tree().create_timer(10.0).timeout.connect(rigid_body.queue_free)
+
 
 	# Supprimer l'ancien CharacterBody
 	queue_free()
 	
 func kill() -> void:
 	enemy_dead.emit()
+	$Corpse/CPUParticles3D.emitting = true
+	$Corpse/AudioStreamPlayer3D.play()
 	ragdoll()
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
