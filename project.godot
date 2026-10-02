@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="tp-projet-3d"
+config/name="Ultimate Bomber Guy 3D"
 run/main_scene="uid://colft26h17dsq"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
