@@ -30,10 +30,6 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	if vivant:
-		if Input.is_key_pressed(KEY_X):
-			kill()
-			return
-			
 		if temps_stop > 0:
 			temps_stop -= delta
 			velocity.x = 0
