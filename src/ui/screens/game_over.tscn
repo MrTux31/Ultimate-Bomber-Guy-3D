@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://jid8l3jifrwd" path="res://assets/font/PressStart2P-Regular.ttf" id="1_dcb7f"]
 [ext_resource type="Script" uid="uid://c116nopdxm671" path="res://src/ui/screens/game_over.gd" id="1_ioouv"]
+[ext_resource type="AudioStream" uid="uid://c01t7xymsblf2" path="res://assets/audio/effects/gameover.mp3" id="3_xvx5u"]
 
 [node name="GameOver" type="Control" unique_id=899262837]
 layout_mode = 3
@@ -52,3 +53,7 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_dcb7f")
 theme_override_font_sizes/font_size = 40
 text = "Press space to restart"
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=87426634]
+stream = ExtResource("3_xvx5u")
+autoplay = true

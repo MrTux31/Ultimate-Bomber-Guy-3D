@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwjlgp06tnrsd" path="res://src/ui/screens/victory.gd" id="1_846lb"]
 [ext_resource type="FontFile" uid="uid://jid8l3jifrwd" path="res://assets/font/PressStart2P-Regular.ttf" id="1_tuip6"]
+[ext_resource type="AudioStream" uid="uid://crl5dil2qdpf" path="res://assets/audio/effects/victory.mp3" id="3_ns2sm"]
 
 [node name="Victory" type="Control" unique_id=899262837]
 layout_mode = 3
@@ -52,3 +53,7 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_tuip6")
 theme_override_font_sizes/font_size = 40
 text = "Press space to play again"
+
+[node name="VictorySound" type="AudioStreamPlayer" parent="." unique_id=2120579520]
+stream = ExtResource("3_ns2sm")
+autoplay = true
