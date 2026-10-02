@@ -37,7 +37,7 @@ material = SubResource("StandardMaterial3D_4m8ck")
 size = Vector2(0.7, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4m8ck"]
-size = Vector3(0.5258789, 1, 0.64160156)
+size = Vector3(0.5258789, 1, 1.1152344)
 
 [node name="Player" type="CharacterBody3D" unique_id=1529725240 groups=["Player"]]
 collision_layer = 4
@@ -96,7 +96,7 @@ mesh = SubResource("PlaneMesh_muk8e")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.45898622)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RangeKick" unique_id=1349272145]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0036621094, 0, 0.17919922)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0036621094, 0, -0.057617188)
 shape = SubResource("BoxShape3D_4m8ck")
 
 [node name="DamageSound" type="AudioStreamPlayer3D" parent="." unique_id=9992686]
